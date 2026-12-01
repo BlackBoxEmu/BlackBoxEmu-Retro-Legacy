@@ -9,3 +9,8 @@
 *.frag text eol=lf
 *.png binary
 *.ico binary
+
+# Preserve upstream 7-Zip Extra reference texts byte-for-byte; preflight checks their original SHA-256.
+LICENSES/7ZIP_EXTRA_LICENSE.txt -text
+LICENSES/7ZIP_EXTRA_README.txt -text
+LICENSES/7ZIP_EXTRA_HISTORY.txt -text
