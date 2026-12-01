@@ -1,0 +1,114 @@
+{
+  "project": "BlackBoxEmu V2.0",
+  "base_checkpoint": "BlackBoxEmu_V2.0_RELEASE_2026-12-01_BUILD_FIX2",
+  "audit_date": "2026-12-01",
+  "scope": "BlackBoxEmu V2.0 source/build package based on BUILD_FIX2. Adds frontend-only contextual Nestopia FDS side/disk input routing; all supplied core/runtime PE binaries remain byte-identical to the checkpoint. No core DLL or native bridge source changes.",
+  "distribution_mode": "Windows x64 ONEFILE; free of charge; non-commercial",
+  "core_source_records": [
+    {
+      "component": "Genesis Plus GX libretro core",
+      "binary": "cores/genesis_plus_gx_libretro.dll",
+      "sha256": "433a1cd23a3d62eb3f266bff4f84230a539dd218fc571ce11b7b02fdf899c76f",
+      "version_marker": "v1.7.4 / b7e79b3",
+      "license": "Upstream aggregate/custom terms; includes component-specific notices. Commercial sale/use restricted by the included primary notice.",
+      "upstream_repository": "https://github.com/ekeeke/Genesis-Plus-GX",
+      "source_commit": "b7e79b3641eb2e322c5ba29903352e115887e83c",
+      "source_commit_url": "https://github.com/ekeeke/Genesis-Plus-GX/tree/b7e79b3641eb2e322c5ba29903352e115887e83c",
+      "evidence": "The project already pins this commit in its Genesis notice. The DLL hash is checked against config/core_manifest.json; the hash itself is an integrity identifier, not source proof.",
+      "source_match_status": "project-pinned-upstream-revision; binary build provenance not independently re-created"
+    },
+    {
+      "component": "bsnes libretro core",
+      "binary": "cores/bsnes_libretro.dll",
+      "sha256": "75f6dc0660616e9d8b7c826e8d8cab6fe122301ef20b4cec4db1230a43f205a8",
+      "version_marker": "115.1",
+      "pe_timestamp_utc": "2026-10-07T05:30:59Z",
+      "license": "GPL-3.0-or-later; separate notices also apply to libco/nall/ruby/hiro, SameBoy and Blargg NTSC.",
+      "upstream_repository": "https://github.com/bsnes-emu/bsnes",
+      "source_commit": "78474e5d39f58872dc21aca18cf9eb583b147fe7",
+      "source_commit_url": "https://github.com/libretro/bsnes-libretro/commit/78474e5d39f58872dc21aca18cf9eb583b147fe7",
+      "source_snapshot_url": "https://github.com/libretro/bsnes-libretro/archive/78474e5d39f58872dc21aca18cf9eb583b147fe7.zip",
+      "evidence": "The DLL contains the bsnes 115.1 version marker and upstream project URL. The candidate commit exists in the libretro/bsnes-libretro core repository and the bsnes-emu/bsnes upstream history. Its date is used only as a source-traceability anchor relative to the DLL PE timestamp. The DLL does not embed a Git commit ID, so this is not proof that this exact commit produced the DLL.",
+      "source_match_status": "version-and-date-correlated; exact-binary-to-commit-match-unverified",
+      "libretro_core_repository": "https://github.com/libretro/bsnes-libretro",
+      "upstream_project_repository": "https://github.com/bsnes-emu/bsnes"
+    },
+    {
+      "component": "Nestopia libretro core",
+      "binary": "cores/nestopia_libretro.dll",
+      "sha256": "e8e6b8d4e036f63efa30e3ed628007557b7bf5baf1f102d067b2bad98922410b",
+      "version_marker": "2.0.0 b9fdc9c",
+      "license": "GPL-2.0-or-later",
+      "upstream_repository": "https://github.com/libretro/nestopia",
+      "source_commit": "b9fdc9c4e6d374abacd1a678ae46ec7f963ef59a",
+      "source_commit_url": "https://github.com/libretro/nestopia/commit/b9fdc9c4e6d374abacd1a678ae46ec7f963ef59a",
+      "source_snapshot_url": "https://github.com/libretro/nestopia/archive/b9fdc9c4e6d374abacd1a678ae46ec7f963ef59a.zip",
+      "evidence": "The DLL embeds version 2.0.0 and abbreviated Git revision b9fdc9c; the prefix resolves to this immutable upstream commit. The README at that exact commit declares Nestopia JG as GPL-2.0-or-later and lists nes_ntsc under LGPL-2.1-or-later. The embedded revision is a provenance marker, not a reproducible build attestation.",
+      "source_match_status": "embedded-abbreviated-commit-resolved-to-full-upstream-commit",
+      "license_source_url": "https://github.com/libretro/nestopia/blob/b9fdc9c4e6d374abacd1a678ae46ec7f963ef59a/README"
+    },
+    {
+      "component": "mGBA libretro core",
+      "binary": "cores/mgba_libretro.dll",
+      "sha256": "73d4b60e868f847da9d91e591591f8f334cdd69fc4fd8710e6b6850b647adffb",
+      "version_marker": "0.11-212-7a12d6d",
+      "license": "MPL-2.0",
+      "upstream_repository": "https://github.com/mgba-emu/mgba",
+      "source_commit": "7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6",
+      "source_commit_url": "https://github.com/mgba-emu/mgba/commit/7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6",
+      "source_snapshot_url": "https://github.com/mgba-emu/mgba/archive/7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6.zip",
+      "evidence": "The DLL embeds version marker 0.11-212-7a12d6d and the full 40-character commit ID. The source commit is available in the official upstream repository.",
+      "source_match_status": "embedded-full-commit-id"
+    }
+  ],
+  "qt_runtime": {
+    "binding": {
+      "package": "PyQt5",
+      "version_pin": "5.15.11",
+      "license": "GPL-3.0",
+      "source_sdist": "https://pypi.org/project/PyQt5/5.15.11/#files",
+      "source_sdist_sha256": "fda45743ebb4a27b4b1a51c6d8ef455c4c1b5d610c90d2934c7802b5c1557c52"
+    },
+    "qt_windows_runtime_wheel": {
+      "package": "PyQt5-Qt5",
+      "wheel_version": "5.15.2",
+      "filename": "PyQt5_Qt5-5.15.2-py3-none-win_amd64.whl",
+      "license": "LGPL-3.0",
+      "pypi_release": "https://pypi.org/project/PyQt5-Qt5/5.15.2/",
+      "wheel_sha256": "750b78e4dba6bdf1607febedc08738e318ea09e9b10aea9ff0d73073f11f6962",
+      "note": "This is the published Windows x64 wheel identity. The actual build's QT_VERSION_STR and installed distribution version in LICENSES/RUNTIME_BUILD_MANIFEST.txt remain authoritative; if they differ, the corresponding Qt source package must be changed to match.",
+      "release_note": "The tested Windows x64 wheel is 5.15.2. PyQt5-Qt5 5.15.19 was published on PyPI in 2026, but its release files do not include a Windows x64 wheel. The project keeps the tested pair and documents CVE-2025-4211 direct API scope in QT_LICENSE_NOTICE.txt; no upstream patch is claimed for 5.15.2."
+    },
+    "qt_source": {
+      "version": "5.15.2",
+      "archive": "qt-everywhere-src-5.15.2.tar.xz",
+      "url": "https://download.qt.io/archive/qt/5.15/5.15.2/single/qt-everywhere-src-5.15.2.tar.xz",
+      "sha256": "3a530d1b243b5dec00bc54937455471aaa3e56849d2593edb8ded07228202240",
+      "archive_size_bytes": 586690220,
+      "license": "LGPL-3.0 for the LGPL-covered Qt modules used by this application; individual Qt modules and embedded third-party components still require their own notice review."
+    },
+    "relinking_model": "Keep PyInstaller ONEFILE. The build spec collects Qt shared libraries from the active PyQt5/Qt5 environment. A modified ABI-compatible Qt runtime can be placed in a separate build environment and the supplied BAT/spec can rebuild the ONEFILE EXE. A side-by-side DLL does not hot-swap Qt inside an existing ONEFILE executable.",
+    "source_delivery_status": "Exact PyQt5 sdist and Qt 5.15.2 source archive URLs and SHA-256 values are recorded. The project source/build package includes the application source, bridge source, license texts, runtime build script/spec and relinking guide. Retain the corresponding upstream source archives, local patches and generated runtime manifest with the release materials.",
+    "security_review": {
+      "advisory": "CVE-2025-4211",
+      "affected_api": [
+        "QDir::tempPath()",
+        "QStandardPaths::TempLocation",
+        "QTemporaryDir",
+        "QTemporaryFile"
+      ],
+      "direct_application_calls_found": false,
+      "application_tempfile_path": "Python tempfile facilities",
+      "qt_svg_input": "fixed application-embedded status-icon strings; no user-provided SVG input",
+      "assessment": "Source-level direct API review only. The pinned Qt runtime 5.15.2 is not claimed to contain the upstream fix; this advisory is documented and does not impose a build-version gate."
+    }
+  },
+  "notes": [
+    "SHA-256 values identify the exact supplied DLL/EXE bytes. All packaged PE files are listed in release/BINARY_SHA256_2026-12-01.txt; core hashes are also checked against config/core_manifest.json.",
+    "Nestopia embeds an abbreviated source revision marker resolved to a full commit; mGBA embeds a full commit ID. bsnes exposes its version and upstream URL but not a Git commit ID; its commit entry remains a traceability anchor, not a verified exact build match.",
+    "The mGBA libretro display_version in config/core_manifest.json matches the DLL embedded version 0.11-212; no DLL bytes were changed for this release.",
+    "The distribution target is free of charge and non-commercial, consistent with the bundled Genesis Plus GX non-commercial restriction.",
+    "CVE-2025-4211 and the direct application API review are documented in QT_LICENSE_NOTICE.txt. No claim is made that the pinned Qt 5.15.2 runtime contains the upstream fix.",
+    "This manifest records provenance evidence, dependency pins and release scope; it is not legal advice or a certification."
+  ]
+}

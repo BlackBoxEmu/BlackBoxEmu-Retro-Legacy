@@ -1,0 +1,745 @@
+{
+  "release": "2.0",
+  "offline_audit": true,
+  "frontend_contract": {
+    "native_pipeline": [
+      "retro_set_environment",
+      "retro_set_video_refresh",
+      "retro_set_audio_sample_batch",
+      "retro_set_input_poll",
+      "retro_set_input_state",
+      "retro_init",
+      "retro_load_game",
+      "retro_run"
+    ],
+    "normal_content": "retro_game_info.path + data + size",
+    "path_content": "retro_game_info.path + data=NULL + size=0; used only for Genesis Plus GX CD media",
+    "run_owner": "cores/bridge_wrapper.dll",
+    "python_role": "routing, optional metadata/state helpers and staged core options before content load; never retro_run owner",
+    "subsystems": {
+      "bsnes": {
+        "api": "retro_load_game_special",
+        "sgb": {
+          "id": "0x1104",
+          "primary_extensions": [
+            ".gb",
+            ".gbc"
+          ],
+          "bios": [
+            "SGB2.sfc",
+            "SGB1.sfc"
+          ]
+        },
+        "bsx": {
+          "id": "0x1101",
+          "primary_extensions": [
+            ".bs"
+          ],
+          "bios": [
+            "BS-X.bin"
+          ]
+        },
+        "sufami": {
+          "id": "0x1103",
+          "primary_extensions": [
+            ".st"
+          ],
+          "bios": [
+            "STBIOS.bin",
+            "STBIOS.sfc",
+            "STBIOS.smc"
+          ]
+        }
+      }
+    }
+  },
+  "cores": {
+    "genesis": {
+      "file": "genesis_plus_gx_libretro.dll",
+      "hash_baseline": "V1.1.0",
+      "normal_extensions": [
+        ".gen",
+        ".md",
+        ".mdx",
+        ".smd",
+        ".bin",
+        ".bms",
+        ".sms",
+        ".gg",
+        ".sg",
+        ".68k",
+        ".sgd"
+      ],
+      "cd_extensions": [
+        ".cue",
+        ".iso",
+        ".chd",
+        ".m3u"
+      ],
+      "normal_content_contract": "retro_game_info.path + data + size",
+      "cd_content_contract": "path",
+      "options_frontend_override": true,
+      "audio_owner": "native bridge batch callback",
+      "controller_device": 513,
+      "needs_fullpath": true,
+      "upstream_core_version": "v1.7.4",
+      "upstream_build_reference": "b7e79b3",
+      "documented_sources": [
+        "Libretro Genesis Plus GX core docs",
+        "libretro-core-info genesis_plus_gx_libretro.info"
+      ],
+      "region_override": {
+        "option": "genesis_plus_gx_region_detect",
+        "supported_values": [
+          "auto",
+          "ntsc-u",
+          "pal",
+          "ntsc-j"
+        ],
+        "settings_key": "system_region"
+      },
+      "supported_systems": [
+        "Mega Drive / Genesis",
+        "Mega CD / Sega CD",
+        "Master System",
+        "Master System II",
+        "Mark III",
+        "Game Gear",
+        "SG-1000",
+        "SG-1000 II + RAM Ext.",
+        "Sega PICO"
+      ],
+      "unsupported_systems": [
+        "Sega 32X"
+      ],
+      "frontend_options": {
+        "aspect_ratio": {
+          "option": "genesis_plus_gx_aspect_ratio",
+          "settings_key": "genesis_aspect_ratio",
+          "supported_values": [
+            "auto",
+            "NTSC PAR",
+            "PAL PAR"
+          ],
+          "default": "auto"
+        },
+        "overscan_borders": {
+          "option": "genesis_plus_gx_overscan",
+          "settings_key": "genesis_borders",
+          "supported_values": [
+            "disabled",
+            "top/bottom",
+            "left/right",
+            "full"
+          ],
+          "default": "disabled",
+          "note": "Native core border visibility; distinct from the frontend crop toggle."
+        },
+        "gun_cursor": {
+          "option": "genesis_plus_gx_gun_cursor",
+          "settings_key": "genesis_gun_cursor",
+          "supported_values": [
+            "disabled",
+            "enabled"
+          ],
+          "default": "disabled"
+        },
+        "gun_input": {
+          "option": "genesis_plus_gx_gun_input",
+          "settings_key": "genesis_gun_input",
+          "supported_values": [
+            "lightgun",
+            "touchscreen"
+          ],
+          "default": "lightgun"
+        },
+        "invert_mouse": {
+          "option": "genesis_plus_gx_invert_mouse",
+          "settings_key": "genesis_invert_mouse",
+          "supported_values": [
+            "disabled",
+            "enabled"
+          ],
+          "default": "disabled"
+        }
+      }
+    },
+    "bsnes": {
+      "file": "bsnes_libretro.dll",
+      "normal_extensions": [
+        ".sfc",
+        ".smc",
+        ".swc",
+        ".fig"
+      ],
+      "normal_content_contract": "retro_game_info.path + data + size",
+      "options_frontend_override": true,
+      "audio_owner": "native bridge batch callback",
+      "controller_device": 1,
+      "subsystem_extensions": [
+        ".gb",
+        ".gbc",
+        ".bs",
+        ".st"
+      ],
+      "needs_fullpath": false,
+      "subsystem_api": "retro_load_game_special",
+      "documented_sources": [
+        "libretro-core-info bsnes_libretro.info",
+        "Libretro bsnes documentation"
+      ],
+      "frontend_options": {
+        "bsnes_ppu_fast": "ON (required by No Sprite Limit)",
+        "bsnes_ppu_no_sprite_limit": "ON/OFF; default OFF; some games may glitch",
+        "bsnes_video_gamma": "100..200 by 10; default 150",
+        "bsnes_dsp_cubic": "ON/OFF; upstream default OFF; frontend default ON for clearer audio",
+        "aspect_ratio": {
+          "option": "bsnes_aspect_ratio",
+          "settings_key": "bsnes_aspect_ratio",
+          "supported_values": [
+            "Auto",
+            "1:1",
+            "4:3",
+            "NTSC",
+            "PAL"
+          ],
+          "default": "Auto"
+        },
+        "touchscreen_lightgun": {
+          "option": "bsnes_touchscreen_lightgun",
+          "settings_key": "bsnes_touchscreen_lightgun",
+          "supported_values": [
+            "ON",
+            "OFF"
+          ],
+          "default": "OFF"
+        },
+        "touchscreen_lightgun_superscope_reverse": {
+          "option": "bsnes_touchscreen_lightgun_superscope_reverse",
+          "settings_key": "bsnes_touchscreen_lightgun_superscope_reverse",
+          "supported_values": [
+            "ON",
+            "OFF"
+          ],
+          "default": "OFF",
+          "requires": "bsnes_touchscreen_lightgun=ON"
+        }
+      },
+      "region_override": {
+        "supported": false,
+        "reason": "The bundled bsnes DLL does not expose a region override key; use core/game detection."
+      },
+      "supported_systems": [
+        "SNES / Super Famicom",
+        "Super Game Boy",
+        "BS-X Satellaview",
+        "Sufami Turbo"
+      ]
+    },
+    "nestopia": {
+      "file": "nestopia_libretro.dll",
+      "sha256": "e8e6b8d4e036f63efa30e3ed628007557b7bf5baf1f102d067b2bad98922410b",
+      "normal_extensions": [
+        ".nes",
+        ".unf",
+        ".unif",
+        ".fds",
+        ".nsf"
+      ],
+      "normal_content_contract": "retro_game_info.path + data + size",
+      "options_frontend_override": true,
+      "audio_owner": "native bridge batch callback",
+      "controller_device": 1,
+      "needs_fullpath": false,
+      "bios": {
+        "fds": "disksys.rom (place user-supplied BIOS in project-local bios/)"
+      },
+      "upstream_license": "GPL-2.0-or-later",
+      "documented_sources": [
+        "libretro-core-info nestopia_libretro.info",
+        "README at the pinned libretro/nestopia source commit"
+      ],
+      "integration_notes": [
+        "Uses existing native bridge lifecycle; Python does not call retro_run directly.",
+        "NES/FDS/UNF/UNIF/NSF extensions route to Nestopia; ambiguous .bin remains routed to Genesis Plus GX.",
+        "Frontend save/system directories are confined to project-local paths."
+      ],
+      "region_override": {
+        "option": "nestopia_force_system",
+        "supported_values": [
+          "auto",
+          "ntsc",
+          "pal",
+          "famicom",
+          "dendy"
+        ],
+        "settings_key": "system_region"
+      },
+      "frontend_options": {
+        "favored_system": {
+          "option": "nestopia_favored_system",
+          "supported_values": [
+            "ntsc",
+            "pal",
+            "famicom",
+            "dendy"
+          ],
+          "applies_when": "nestopia_force_system=auto",
+          "default": "ntsc",
+          "note": "Internal fixed fallback only when nestopia_force_system=auto; no separate user setting.",
+          "source": "fixed_internal_fallback"
+        },
+        "fds_auto_insert": {
+          "option": "nestopia_fds_auto_insert",
+          "settings_key": "nestopia_fds_auto_insert",
+          "supported_values": [
+            "enabled",
+            "disabled"
+          ],
+          "default": "enabled"
+        },
+        "fds_savefile_format": {
+          "option": "nestopia_fds_savefile_format",
+          "settings_key": "nestopia_fds_savefile_format",
+          "supported_values": [
+            "sav_ups",
+            "ups",
+            "ips"
+          ],
+          "default": "sav_ups"
+        },
+        "palette": {
+          "option": "nestopia_palette",
+          "settings_key": "nestopia_palette",
+          "supported_values": [
+            "consumer",
+            "canonical",
+            "alternative",
+            "cxa2025as",
+            "cxa2025as_jp",
+            "royaltea",
+            "digital-prime-fbx",
+            "magnum-fbx",
+            "smoothv2-fbx",
+            "composite-direct-fbx",
+            "pvm-style-d93-fbx",
+            "ntsc-hardware-fbx",
+            "nes-classic-fbx-fs",
+            "restored-wii-vc",
+            "wii-vc",
+            "raw",
+            "custom"
+          ],
+          "default": "royaltea"
+        },
+        "aspect": {
+          "option": "nestopia_aspect",
+          "settings_key": "aspect",
+          "mapping": {
+            "Исходное": "auto",
+            "Native": "auto",
+            "4:3": "4:3",
+            "16:9 Растянуть": "4:3",
+            "16:9 Сохранить пропорции": "4:3"
+          },
+          "note": "Frontend controls explicit presentation geometry; no duplicate aspect selector."
+        },
+        "overscan": {
+          "option_keys": [
+            "nestopia_overscan_v_top",
+            "nestopia_overscan_v_bottom",
+            "nestopia_overscan_h_left",
+            "nestopia_overscan_h_right"
+          ],
+          "settings_key": "overscan",
+          "enabled_mask_pixels": 10,
+          "disabled_mask_pixels": 0,
+          "presentation_crop_bypassed_for_nestopia": true
+        },
+        "audio_filter": {
+          "option": "nestopia_audio_filter",
+          "settings_key": "nestopia_audio_filter",
+          "supported_values": [
+            "enabled",
+            "disabled"
+          ],
+          "default": "disabled"
+        },
+        "no_sprite_limit": {
+          "option": "nestopia_nospritelimit",
+          "settings_key": "bsnes_no_sprite_limit",
+          "shared_with": "bsnes",
+          "supported_values": [
+            "enabled",
+            "disabled"
+          ],
+          "default": "disabled"
+        },
+        "dmc_pop_reducer": {
+          "option": "nestopia_dmc_pop_reducer",
+          "settings_key": "nestopia_dmc_pop_reducer",
+          "supported_values": [
+            "enabled",
+            "disabled"
+          ],
+          "default": "disabled"
+        },
+        "arkanoid_device": {
+          "option": "nestopia_arkanoid_device",
+          "settings_key": "nestopia_arkanoid_device",
+          "supported_values": [
+            "mouse",
+            "pointer"
+          ],
+          "default": "mouse"
+        },
+        "arkanoid_paddle_range": {
+          "option": "nestopia_arkanoid_paddle_range",
+          "settings_key": "nestopia_arkanoid_paddle_range",
+          "supported_values": [
+            "combined",
+            "arkanoidI",
+            "arkanoidII"
+          ],
+          "default": "combined"
+        },
+        "zapper_device": {
+          "option": "nestopia_zapper_device",
+          "settings_key": "nestopia_zapper_device",
+          "supported_values": [
+            "lightgun",
+            "mouse",
+            "pointer"
+          ],
+          "default": "lightgun"
+        },
+        "show_crosshair": {
+          "option": "nestopia_show_crosshair",
+          "settings_key": "nestopia_show_crosshair",
+          "supported_values": [
+            "enabled",
+            "disabled"
+          ],
+          "default": "enabled"
+        }
+      },
+      "supported_systems": [
+        "NES / Famicom",
+        "Famicom Disk System",
+        "NSF music"
+      ]
+    },
+    "mgba": {
+      "file": "mgba_libretro.dll",
+      "sha256": "73d4b60e868f847da9d91e591591f8f334cdd69fc4fd8710e6b6850b647adffb",
+      "normal_extensions": [
+        ".gb",
+        ".gbc",
+        ".gba"
+      ],
+      "normal_content_contract": "retro_game_info.path + data + size",
+      "options_frontend_override": true,
+      "audio_owner": "native bridge batch callback",
+      "controller_device": 1,
+      "needs_fullpath": false,
+      "subsystems": false,
+      "disk_control": false,
+      "upstream_license": "MPL-2.0",
+      "documented_sources": [
+        "libretro-core-info mgba_libretro.info",
+        "Libretro mGBA core documentation",
+        "mGBA upstream core option definitions",
+        "Supplied DLL exports and embedded core option strings"
+      ],
+      "supported_systems": [
+        "Game Boy",
+        "Game Boy Color",
+        "Game Boy Advance"
+      ],
+      "frontend_options": {
+        "use_bios": {
+          "option": "mgba_use_bios",
+          "settings_key": "bios_enabled",
+          "supported_values": [
+            "ON",
+            "OFF"
+          ],
+          "default": "ON",
+          "note": "Optional original boot ROMs are used only when present and enabled; the core can run without them."
+        },
+        "skip_bios_intro": {
+          "option": "mgba_skip_bios",
+          "settings_key": "mgba_skip_bios_intro",
+          "supported_values": [
+            "OFF",
+            "ON"
+          ],
+          "default": "OFF",
+          "note": "Meaningful when original BIOS use is enabled and a valid matching image is staged."
+        },
+        "gb_model": {
+          "option": "mgba_gb_model",
+          "settings_key": "mgba_gb_model",
+          "supported_values": [
+            "Autodetect",
+            "Game Boy",
+            "Super Game Boy",
+            "Game Boy Color",
+            "Super Game Boy Color",
+            "Game Boy Advance"
+          ],
+          "default": "Autodetect"
+        },
+        "sgb_borders": {
+          "option": "mgba_sgb_borders",
+          "settings_key": "mgba_sgb_borders",
+          "supported_values": [
+            "ON",
+            "OFF"
+          ],
+          "default": "ON"
+        },
+        "color_correction": {
+          "option": "mgba_color_correction",
+          "settings_key": "mgba_color_correction",
+          "supported_values": [
+            "OFF",
+            "GBA",
+            "GBC",
+            "Auto"
+          ],
+          "default": "OFF"
+        },
+        "interframe_blending": {
+          "option": "mgba_interframe_blending",
+          "settings_key": "mgba_interframe_blending",
+          "supported_values": [
+            "OFF",
+            "mix",
+            "mix_smart",
+            "lcd_ghosting",
+            "lcd_ghosting_fast"
+          ],
+          "default": "OFF"
+        },
+        "audio_low_pass_filter": {
+          "option": "mgba_audio_low_pass_filter",
+          "settings_key": "mgba_audio_low_pass_filter",
+          "supported_values": [
+            "disabled",
+            "enabled"
+          ],
+          "default": "disabled"
+        },
+        "audio_low_pass_range": {
+          "option": "mgba_audio_low_pass_range",
+          "settings_key": "mgba_audio_low_pass_range",
+          "supported_values": [
+            "5",
+            "10",
+            "15",
+            "20",
+            "25",
+            "30",
+            "35",
+            "40",
+            "45",
+            "50",
+            "55",
+            "60",
+            "65",
+            "70",
+            "75",
+            "80",
+            "85",
+            "90",
+            "95"
+          ],
+          "default": "60",
+          "note": "Only active when the core low-pass filter is enabled."
+        },
+        "idle_optimization": {
+          "option": "mgba_idle_optimization",
+          "settings_key": "mgba_idle_optimization",
+          "supported_values": [
+            "Remove Known",
+            "Detect and Remove",
+            "Don't Remove"
+          ],
+          "default": "Remove Known"
+        },
+        "frameskip": {
+          "option": "mgba_frameskip",
+          "settings_key": "mgba_frameskip",
+          "supported_values": [
+            "disabled",
+            "auto",
+            "auto_threshold",
+            "fixed_interval"
+          ],
+          "default": "disabled",
+          "note": "Auto modes use RETRO_ENVIRONMENT_SET_AUDIO_BUFFER_STATUS_CALLBACK; threshold and fixed interval settings are conditional."
+        },
+        "frameskip_threshold": {
+          "option": "mgba_frameskip_threshold",
+          "settings_key": "mgba_frameskip_threshold",
+          "supported_values": [
+            "15",
+            "18",
+            "21",
+            "24",
+            "27",
+            "30",
+            "33",
+            "36",
+            "39",
+            "42",
+            "45",
+            "48",
+            "51",
+            "54",
+            "57",
+            "60"
+          ],
+          "default": "33"
+        },
+        "frameskip_interval": {
+          "option": "mgba_frameskip_interval",
+          "settings_key": "mgba_frameskip_interval",
+          "supported_values": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "default": "0"
+        },
+        "dmg_palette": {
+          "option": "mgba_gb_colors",
+          "settings_key": "mgba_gb_colors",
+          "supported_values": "runtime:RETRO_ENVIRONMENT_SET_VARIABLES",
+          "default": "Grayscale",
+          "note": "Palette names are supplied dynamically by the loaded mGBA core; frontend does not hard-code a palette catalogue."
+        },
+        "hardware_palette_presets": {
+          "option": "mgba_gb_colors_preset",
+          "settings_key": "mgba_gb_colors_preset",
+          "supported_values": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "default": "0",
+          "note": "0 = Game Boy, 1 = GBC only, 2 = SGB only, 3 = all available."
+        },
+        "solar_sensor_level": {
+          "option": "mgba_solar_sensor_level",
+          "settings_key": "mgba_solar_sensor_level",
+          "supported_values": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "default": "0",
+          "note": "Manual level only; the automatic sensor token is not offered because this frontend does not implement GET_SENSOR_INTERFACE."
+        },
+        "game_boy_player_rumble": {
+          "option": "mgba_force_gbp",
+          "settings_key": "mgba_force_gbp",
+          "supported_values": [
+            "OFF",
+            "ON"
+          ],
+          "default": "OFF",
+          "note": "Requires RETRO_ENVIRONMENT_GET_RUMBLE_INTERFACE, a rumble-capable controller, global controller rumble enabled, and compatible GBA content; core applies the option at game load."
+        },
+        "allow_opposing_directions": {
+          "option": "mgba_allow_opposing_directions",
+          "settings_key": "mgba_allow_opposing_directions",
+          "supported_values": [
+            "no",
+            "yes"
+          ],
+          "default": "no"
+        }
+      },
+      "region_override": {
+        "supported": false,
+        "reason": "mGBA has no frontend forced-region option in the supplied DLL; hardware/model and region are detected from the selected game/core model."
+      },
+      "bios": [
+        {
+          "file": "gba_bios.bin",
+          "platform": "GBA",
+          "size_bytes": 16384,
+          "md5": "a860e8c0b6d573d191e4ec7db1b1e4f6",
+          "optional": true
+        },
+        {
+          "file": "gb_bios.bin",
+          "platform": "GB",
+          "size_bytes": 256,
+          "md5": "32fbbd84168d3482956eb3c5051637f5",
+          "optional": true
+        },
+        {
+          "file": "gbc_bios.bin",
+          "platform": "GBC",
+          "size_bytes": 2304,
+          "md5": "dbfce9db9deaa2567f6a84fde55f9680",
+          "optional": true
+        },
+        {
+          "file": "sgb_bios.bin",
+          "platform": "SGB",
+          "size_bytes": 256,
+          "md5": "d574d4f9c12f305074798f54c091a8b4",
+          "optional": true
+        }
+      ],
+      "input_mapping": {
+        "device": "RETRO_DEVICE_JOYPAD",
+        "retro_pad_ids": {
+          "B": 0,
+          "SELECT": 2,
+          "START": 3,
+          "UP": 4,
+          "DOWN": 5,
+          "LEFT": 6,
+          "RIGHT": 7,
+          "A": 8,
+          "L": 10,
+          "R": 11
+        },
+        "note": "Frontend maps physical keyboard/gamepad profiles to standard libretro joypad IDs; unsupported C/X/Y/Z/MODE entries remain disabled."
+      },
+      "video_geometry": {
+        "source": "retro_get_system_av_info / RETRO_ENVIRONMENT_SET_GEOMETRY",
+        "frontend": "Use reported mGBA content aspect ratio in Native/Auto presentation modes."
+      },
+      "routing_notes": [
+        "Auto mode routes .gb, .gbc and .gba to mGBA.",
+        "Explicit Super Game Boy selection continues to route .gb/.gbc through bsnes retro_load_game_special.",
+        "mGBA does not expose Libretro subsystem loading in the supplied core build.",
+        "Archive badges are inferred from the selected supported member, not from .zip/.rar/.7z."
+      ]
+    }
+  },
+  "documentation_audit": "Four core DLLs plus the native bridge are shipped. mGBA contract reflects the supplied binary hash and core options; platform-specific runtime execution still requires Windows validation."
+}

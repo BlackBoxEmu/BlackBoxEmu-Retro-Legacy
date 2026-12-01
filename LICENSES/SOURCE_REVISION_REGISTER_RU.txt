@@ -1,0 +1,74 @@
+BLACKBOXEMU V2.0 — РЕЕСТР РЕВИЗИЙ СТОРОННИХ ЯДЕР
+Дата сверки: 01.12.2026
+База пакета: BlackBoxEmu_V2.0_RELEASE_2026-12-01_BUILD_FIX2 · FDS input patch · релиз 01.12.2026
+
+Назначение
+----------
+Этот реестр связывает конкретные DLL из контрольного пакета с их хэшами, встроенными
+идентификаторами версий и неизменяемыми upstream Git commit URL. SHA-256 DLL проверяет
+целостность переданного бинарника; сам по себе он не доказывает, из какого исходного
+коммита бинарник был собран.
+
+1. Genesis Plus GX — cores/genesis_plus_gx_libretro.dll
+-------------------------------------------------------
+Версия/маркер: v1.7.4 / b7e79b3
+SHA-256: 433a1cd23a3d62eb3f266bff4f84230a539dd218fc571ce11b7b02fdf899c76f
+Исходный commit: b7e79b3641eb2e322c5ba29903352e115887e83c
+Источник: https://github.com/ekeeke/Genesis-Plus-GX/tree/b7e79b3641eb2e322c5ba29903352e115887e83c
+Статус: проект закрепляет точный upstream commit и проверяет SHA-256 поставляемой DLL.
+Комплект распространяется бесплатно и некоммерчески, что соответствует основному
+условию Genesis Plus GX; продажа и коммерческое использование запрещены.
+
+2. bsnes — cores/bsnes_libretro.dll
+-----------------------------------
+Встроенная версия: 115.1
+PE timestamp DLL: 2026-10-07 05:30:59 UTC
+SHA-256: 75f6dc0660616e9d8b7c826e8d8cab6fe122301ef20b4cec4db1230a43f205a8
+Лицензия: GPL-3.0-or-later; дополнительные notices libco/nall/ruby/hiro, SameBoy и
+Blargg NTSC сохранены в отдельных файлах LICENSES/.
+Репозиторий: https://github.com/bsnes-emu/bsnes
+Зафиксированный source anchor: 78474e5d39f58872dc21aca18cf9eb583b147fe7
+Commit: https://github.com/bsnes-emu/bsnes/commit/78474e5d39f58872dc21aca18cf9eb583b147fe7
+Архив исходников commit: https://github.com/bsnes-emu/bsnes/archive/78474e5d39f58872dc21aca18cf9eb583b147fe7.zip
+Статус: версия DLL и дата сборки согласуются с указанным upstream source anchor.
+Git commit ID внутри DLL не найден, поэтому точное соответствие этой DLL этому commit
+НЕ считается доказанным. В документах это отмечено явно; подменять отсутствие ID
+выдуманным подтверждением нельзя.
+
+3. Nestopia — cores/nestopia_libretro.dll
+-----------------------------------------
+Встроенная версия/маркер: 2.0.0 b9fdc9c
+SHA-256: e8e6b8d4e036f63efa30e3ed628007557b7bf5baf1f102d067b2bad98922410b
+Лицензия: GPL-2.0-or-later (README точного закреплённого commit)
+Дополнительный компонент из README: nes_ntsc — LGPL-2.1-or-later; Copyright (c) 2006-2007 Shay Green; полный текст LGPL-2.1.txt.
+Репозиторий: https://github.com/libretro/nestopia
+Полный commit, соответствующий встроенному префиксу: b9fdc9c4e6d374abacd1a678ae46ec7f963ef59a
+Commit: https://github.com/libretro/nestopia/commit/b9fdc9c4e6d374abacd1a678ae46ec7f963ef59a
+Архив исходников commit: https://github.com/libretro/nestopia/archive/b9fdc9c4e6d374abacd1a678ae46ec7f963ef59a.zip
+Статус: короткий commit-префикс находится в DLL и разрешён в полный неизменяемый commit.
+
+4. mGBA — cores/mgba_libretro.dll
+---------------------------------
+Встроенная версия/маркер: 0.11-212-7a12d6d
+В DLL также присутствует полный commit ID.
+SHA-256: 73d4b60e868f847da9d91e591591f8f334cdd69fc4fd8710e6b6850b647adffb
+Лицензия: MPL-2.0
+Репозиторий: https://github.com/mgba-emu/mgba
+Полный commit: 7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6
+Commit: https://github.com/mgba-emu/mgba/commit/7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6
+Архив исходников commit: https://github.com/mgba-emu/mgba/archive/7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6.zip
+Статус: DLL содержит версию и полный 40-символьный commit ID.
+
+Важное несоответствие вне лицензионных файлов
+---------------------------------------------
+config/core_manifest.json теперь содержит libretro_info.display_version = "0.11-212",
+что соответствует версии, встроенной в mGBA DLL (0.11-212-7a12d6d). SHA-256 DLL не менялся.
+
+Доступ к исходным ревизиям
+--------------------------
+Для каждого компонента выше указан immutable commit/archive URL; быстрый индекс ссылок
+находится в release/SOURCE_ACCESS_2026-12-01_RU.txt. SHA-256 в этом реестре и
+config/core_manifest.json идентифицирует точные DLL в поставке. SHA-256 проверяет
+целостность бинарника, но не подменяет исходный код, лицензию или build provenance.
+Для bsnes прямо отмечено, что commit является traceability anchor, а точное source-to-binary
+соответствие не подтверждено. Комплект распространяется бесплатно и некоммерчески.

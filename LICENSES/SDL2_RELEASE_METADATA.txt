@@ -1,0 +1,15 @@
+BLACKBOXEMU SDL2 RUNTIME RELEASE METADATA
+=========================================
+Version: 2.32.10
+Architecture: Windows x64 (PE32+ / AMD64)
+Official upstream package: https://www.libsdl.org/release/SDL2-2.32.10-win32-x64.zip
+Official upstream release date: 2025-09-01
+Upstream release tag: release-2.32.10
+Upstream source commit: 5d249570393f7a37e037abf22cd6012a4cc56a71
+SHA-256 (SDL2.dll): b37740a72a7a9706216df9f0134894bb7a850b356fd149398c67d874cbcfacb4
+SHA-256 (input archive SDL2.zip): 6db03f53638174815e2b2424be69a302a94718d3a2c0da8772e463be0ce16547
+Binary size: 1586176 bytes
+Version evidence: embedded debug/PDB path contains SDL2-2.32.10; PE machine is AMD64; the DLL exports 845 named symbols including SDL_GameControllerGetSteamHandle.
+Binary provenance: SDL2.dll was supplied in the project-maintainer input archive SDL2.zip. The archive contained the DLL only. The SHA-256 above pins the exact bytes packaged here; a byte-for-byte comparison with the official upstream download was not performed.
+License: zlib; see LICENSES/SDL2_ZLIB_LICENSE.txt
+Upstream runtime notice: LICENSES/SDL2_RUNTIME_README.txt (generic SDL runtime distribution notice retained in the package)

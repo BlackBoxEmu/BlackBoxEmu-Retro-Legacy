@@ -1,0 +1,61 @@
+BLACKBOXEMU V2.0 — ИНДЕКС ИСХОДНИКОВ КОМПОНЕНТОВ
+Дата: 01.12.2026
+База: BlackBoxEmu_V2.0_RELEASE_2026-12-01_BUILD_FIX2
+
+Ниже приведены зафиксированные upstream-ревизии/архивы и расположение лицензий в проекте.
+Ссылки закреплены на конкретные ревизии, а не на плавающие master/main.
+
+ЯДРА LIBRETRO
+-------------
+Genesis Plus GX
+  Commit: b7e79b3641eb2e322c5ba29903352e115887e83c
+  https://github.com/ekeeke/Genesis-Plus-GX/tree/b7e79b3641eb2e322c5ba29903352e115887e83c
+  License/notice: LICENSES/GENESIS_PLUS_GX_UPSTREAM_CORE_LICENSE.txt
+
+bsnes libretro
+  Source anchor: 78474e5d39f58872dc21aca18cf9eb583b147fe7
+  Archive: https://github.com/libretro/bsnes-libretro/archive/78474e5d39f58872dc21aca18cf9eb583b147fe7.zip
+  License/notice: LICENSES/BSNES_UPSTREAM_LICENSE.txt, LICENSES/BSNES_BLARGG_NTSC_NOTICE.txt
+  Примечание: DLL не содержит Git commit ID; anchor не выдаётся за доказанный точный source-to-binary match.
+
+Nestopia libretro
+  Commit: b9fdc9c4e6d374abacd1a678ae46ec7f963ef59a
+  Archive: https://github.com/libretro/nestopia/archive/b9fdc9c4e6d374abacd1a678ae46ec7f963ef59a.zip
+  License/notice: LICENSES/GPL-2.0.txt, LICENSES/LGPL-2.1.txt, LICENSES/THIRD_PARTY_NOTICES.txt
+
+mGBA libretro
+  Commit: 7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6
+  Archive: https://github.com/mgba-emu/mgba/archive/7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6.zip
+  License/notice: LICENSES/MPL-2.0.txt, LICENSES/MGBA_UPSTREAM_CORE_NOTICE.txt
+
+OTHER COMPONENTS
+----------------
+PyQt5 5.15.11 source:
+  https://pypi.org/project/PyQt5/5.15.11/#files
+  SHA-256: fda45743ebb4a27b4b1a51c6d8ef455c4c1b5d610c90d2934c7802b5c1557c52
+  License: GPL-3.0 (project uses GPL path)
+
+Qt 5.15.2 source:
+  https://download.qt.io/archive/qt/5.15/5.15.2/single/qt-everywhere-src-5.15.2.tar.xz
+  SHA-256: 3a530d1b243b5dec00bc54937455471aaa3e56849d2593edb8ded07228202240
+  License: LGPL-3.0 for LGPL-covered modules; see QT_LICENSE_NOTICE.txt
+
+7-Zip 26.06 source:
+  https://github.com/ip7z/7zip/releases/download/26.06/7z2606-src.7z
+  SHA-256: e0364d39e8208557d939472c9a12d02ed1c12f45ca402e3b408bcaa63b36dd93
+  License: see LICENSES/7ZIP_EXTRA_LICENSE.txt and LGPL-2.1.txt
+
+SDL2 2.32.10 source tag commit:
+  https://github.com/libsdl-org/SDL/tree/5d249570393f7a37e037abf22cd6012a4cc56a71
+  Supplied runtime DLL hash: release/BINARY_SHA256_2026-12-01.txt
+  License: LICENSES/SDL2_ZLIB_LICENSE.txt
+
+UnRAR
+  License: LICENSES/UNRAR_LICENSE.txt; the runtime DLL is used for extraction only.
+
+HASHES AND TRACEABILITY
+----------------------
+Сводный хэш-лист всех DLL/EXE — BINARY_SHA256_2026-12-01.txt.
+Хэши core/bridge также сверяются с config/core_manifest.json. Хэш идентифицирует
+точные байты бинарника, но не заменяет исходный код, лицензии или build provenance.
+Уровень доказательства каждой source revision указан в LICENSES/SOURCE_REVISION_MANIFEST.json.

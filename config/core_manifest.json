@@ -1,0 +1,109 @@
+{
+  "genesis": {
+    "file": "genesis_plus_gx_libretro.dll",
+    "sha256": "433a1cd23a3d62eb3f266bff4f84230a539dd218fc571ce11b7b02fdf899c76f",
+    "label": "Genesis Plus GX",
+    "supported_extensions": [
+      ".gen",
+      ".md",
+      ".mdx",
+      ".smd",
+      ".bin",
+      ".bms",
+      ".sgd",
+      ".sms",
+      ".gg",
+      ".sg",
+      ".68k",
+      ".cue",
+      ".iso",
+      ".chd",
+      ".m3u"
+    ]
+  },
+  "bsnes": {
+    "file": "bsnes_libretro.dll",
+    "sha256": "75f6dc0660616e9d8b7c826e8d8cab6fe122301ef20b4cec4db1230a43f205a8",
+    "label": "bsnes",
+    "supported_extensions": [
+      ".sfc",
+      ".smc",
+      ".swc",
+      ".fig",
+      ".gb",
+      ".gbc",
+      ".bs",
+      ".st"
+    ]
+  },
+  "bridge": {
+    "file": "bridge_wrapper.dll",
+    "sha256": "31d28695cc70a9aefc9b6461d7f6b7d2c80fbeeef4d02e9ec23e0c27008bacdf",
+    "label": "BlackBoxEmu Native Bridge"
+  },
+  "nestopia": {
+    "file": "nestopia_libretro.dll",
+    "sha256": "e8e6b8d4e036f63efa30e3ed628007557b7bf5baf1f102d067b2bad98922410b",
+    "label": "Nestopia",
+    "upstream_license": "GPL-2.0-or-later",
+    "supported_extensions": [
+      ".nes",
+      ".fds",
+      ".unf",
+      ".unif",
+      ".nsf"
+    ]
+  },
+  "mgba": {
+    "file": "mgba_libretro.dll",
+    "sha256": "73d4b60e868f847da9d91e591591f8f334cdd69fc4fd8710e6b6850b647adffb",
+    "label": "mGBA",
+    "upstream_license": "MPL-2.0",
+    "supported_extensions": [
+      ".gb",
+      ".gbc",
+      ".gba"
+    ],
+    "libretro_info": {
+      "display_version": "0.11-212",
+      "needs_fullpath": false,
+      "supports_subsystems": false,
+      "supports_disk_control": false,
+      "core_options": true
+    },
+    "bios": [
+      {
+        "file": "gba_bios.bin",
+        "md5": "a860e8c0b6d573d191e4ec7db1b1e4f6",
+        "platform_code": "GBA",
+        "size_bytes": 16384,
+        "optional": true,
+        "detection": "exact size + MD5; filename is not trusted"
+      },
+      {
+        "file": "gb_bios.bin",
+        "md5": "32fbbd84168d3482956eb3c5051637f5",
+        "platform_code": "GB",
+        "size_bytes": 256,
+        "optional": true,
+        "detection": "exact size + MD5; filename is not trusted"
+      },
+      {
+        "file": "gbc_bios.bin",
+        "md5": "dbfce9db9deaa2567f6a84fde55f9680",
+        "platform_code": "GBC",
+        "size_bytes": 2304,
+        "optional": true,
+        "detection": "exact size + MD5; filename is not trusted"
+      },
+      {
+        "file": "sgb_bios.bin",
+        "md5": "d574d4f9c12f305074798f54c091a8b4",
+        "platform_code": "SGB",
+        "size_bytes": 256,
+        "optional": true,
+        "detection": "exact size + MD5; filename is not trusted"
+      }
+    ]
+  }
+}

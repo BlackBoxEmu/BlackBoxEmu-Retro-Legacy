@@ -1,0 +1,25 @@
+BLACKBOXEMU V2.0 — BINARY SHA-256 INVENTORY
+Release date: 01.12.2026
+Base checkpoint: BlackBoxEmu_V2.0_RELEASE_2026-12-01_BUILD_FIX2
+Platform: Windows x64 / PE32+ AMD64
+
+SHA-256 values below are computed from the exact files in this release package.
+Core/bridge values are also checked against config/core_manifest.json.
+build_blackbox_exe.bat rebuilds cores/bridge_wrapper.dll from bridge.c, verifies
+the 51 required exports, then refreshes both config/core_manifest.json and this
+consolidated PE inventory. All other PE files remain hash-protected.
+
+SHA256                                                           SIZE_BYTES   FILE
+------------------------------------------------------------------------------------------------------------------------
+b37740a72a7a9706216df9f0134894bb7a850b356fd149398c67d874cbcfacb4     1586176   SDL2.dll
+31d28695cc70a9aefc9b6461d7f6b7d2c80fbeeef4d02e9ec23e0c27008bacdf      125243   cores/bridge_wrapper.dll
+75f6dc0660616e9d8b7c826e8d8cab6fe122301ef20b4cec4db1230a43f205a8     5814288   cores/bsnes_libretro.dll
+433a1cd23a3d62eb3f266bff4f84230a539dd218fc571ce11b7b02fdf899c76f     8906449   cores/genesis_plus_gx_libretro.dll
+73d4b60e868f847da9d91e591591f8f334cdd69fc4fd8710e6b6850b647adffb     3045973   cores/mgba_libretro.dll
+e8e6b8d4e036f63efa30e3ed628007557b7bf5baf1f102d067b2bad98922410b     6757432   cores/nestopia_libretro.dll
+2fcf9cea76d55f16c8c9113b63ffb82c66e96bc679b22459436031c252916551      416256   tools/7z/7za.dll
+dd3757f31c97e33776f2590317d4fb12f2da075db3dbb1e3f94d0f2a01d84ffa     1328640   tools/7z/7za.exe
+25b19512a0482bca7db4b3e000f41ebe25bed40225dee4ccb86417b7e35a4f57      218112   tools/7z/7zxa.dll
+894b7d2db8d6363eb12f30c7b89f48eab9e71963b8b438675bdd64c12dd59bcc      412368   tools/unrar/UnRAR64.dll
+
+Total PE files: 10

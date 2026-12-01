@@ -1,0 +1,9 @@
+# Tested Windows x64 build dependency set for BlackBoxEmu V2.0 ONEFILE.
+# Keep PyQt5 bindings and their bundled Qt runtime pinned as a compatible pair.
+# The actual compiled QT_VERSION_STR and Qt DLL inventory are recorded by the build spec.
+# Prepare the Python x64 environment manually; the BAT does not install packages.
+PyQt5==5.15.11
+PyQt5-Qt5==5.15.2
+PyQt5-sip>=12.15,<13
+PySDL2==0.9.17
+PyInstaller==6.22.3

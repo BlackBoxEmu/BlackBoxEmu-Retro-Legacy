@@ -1,0 +1,89 @@
+BLACKBOXEMU RETRO LEGACY — SOURCE LICENSE AND COMPONENT TERMS
+============================================================
+Release: V2.0
+Notice/source metadata review: 01.12.2026
+Previous full license audit: 26.10.2026
+Distribution target: free, non-commercial Windows x64 ONEFILE release
+
+1. ORIGINAL BLACKBOXEMU MATERIAL
+--------------------------------
+The original BlackBoxEmu frontend, GUI code and original documentation, except
+material identified as third-party, are licensed under the GNU General Public
+License, version 3 (GPLv3). Copyright © 2026 XITRbIY. The complete text is in
+LICENSES/GPL-3.0.txt. This grant applies only to original BlackBoxEmu material
+and does not relicense third-party components.
+
+2. BUNDLED THIRD-PARTY COMPONENTS
+--------------------------------
+Genesis Plus GX, bsnes, Nestopia, mGBA, SDL2, PySDL2, libretro API material,
+7-Zip Extra 26.06, UnRAR, Python, PyQt5, Qt, PyInstaller and third-party shader code retain
+their own upstream terms. For 7-Zip Extra 26.06, 7za.exe is covered by LGPL
+with BSD 3-Clause/BSD 2-Clause notices; the other Extra files are LGPL. The
+verbatim upstream License.txt, LGPL-2.1 text, release readme/history and source
+archive locator are supplied in LICENSES/. The exact matching source package is
+published on the official 7-Zip 26.06 release page. Component notices and full
+GPL/LGPL texts are indexed in LICENSES/THIRD_PARTY_NOTICES.txt and the
+component-specific files in LICENSES/.
+
+3. DISTRIBUTION CONDITIONS
+--------------------------
+This bundle is distributed free of charge for non-commercial use. The bundled
+Genesis Plus GX core prohibits sale and use in a commercial product or activity;
+its exact primary license block and Windows x64/libretro third-party notices are
+in LICENSES/GENESIS_PLUS_GX_UPSTREAM_CORE_LICENSE.txt. This condition does not
+change the separate GPLv3 license for original BlackBoxEmu source. Do not sell
+this bundle or use this bundled Genesis Plus GX distribution commercially.
+
+UnRAR is included for archive extraction only. Its notice prohibits using UnRAR
+to develop a RAR/WinRAR-compatible archiver or re-create the proprietary RAR
+compression algorithm. See LICENSES/UNRAR_LICENSE.txt.
+
+4. CORE SOURCE REFERENCES
+-------------------------
+Genesis Plus GX v1.7.4: source commit b7e79b3641eb2e322c5ba29903352e115887e83c.
+bsnes and Nestopia source repositories and license information are identified in
+LICENSES/THIRD_PARTY_NOTICES.txt. A SHA-256 hash in config/core_manifest.json
+is an integrity check for a binary; it is not by itself proof of source revision
+or source-to-binary correspondence. Preserve the applicable GPL source and
+build-material obligations when redistributing the core binaries.
+
+5. SCOPE
+--------
+This file is a component inventory and license guide, not legal advice or a
+certification. Historical upstream release dates are kept as historical data;
+the audit date above is the date of this project license review.
+
+The mGBA Libretro core is distributed under MPL-2.0; see LICENSES/MPL-2.0.txt and MGBA_UPSTREAM_CORE_NOTICE.txt. The supplied DLL contains version 0.11-212 and the full source commit ID 7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6; its SHA-256 identifies the delivered binary. A reproducible source-to-binary rebuild has not been performed.
+
+
+6. LEGAL/PROVENANCE RECONCILIATION — 01.12.2026
+------------------------------------------------
+The distribution target is Windows x64 ONEFILE, free of charge and non-commercial.
+The project remains on the tested PyQt5 5.15.11 / PyQt5-Qt5 Windows x64 5.15.2 pair;
+the build spec records the actual Qt runtime and DLL inventory and no longer blocks
+this known build environment by a version-string threshold.
+
+Qt/PyQt separation:
+- PyQt5 5.15.11 Python bindings: GPLv3 or Riverbank Commercial License. This project
+  uses the GPLv3 path and records the official source sdist SHA-256 in
+  PYQT5_LICENSE_NOTICE.txt.
+- PyQt5-Qt5 Windows x64 wheel 5.15.2: LGPLv3. Its official wheel identity and SHA-256,
+  plus the corresponding Qt 5.15.2 source archive URL/hash, are recorded in
+  QT_LICENSE_NOTICE.txt.
+- The build records the actual QT_VERSION_STR, installed package versions, Qt DLL list
+  and license-source mode in LICENSES/RUNTIME_BUILD_MANIFEST.txt.
+- The PyInstaller ONEFILE relink procedure is documented in
+  LICENSES/ONEFILE_QT_RELINK_GUIDE_RU.txt. It rebuilds the onefile EXE from a separate
+  environment containing a modified ABI-compatible Qt runtime; a DLL placed next to an
+  existing ONEFILE EXE does not replace the embedded runtime.
+- CVE-2025-4211 is scoped in QT_LICENSE_NOTICE.txt. BlackBoxEmu source does not directly
+  call the affected Qt temporary-path APIs. The pinned 5.15.2 runtime is not described as
+  upstream-patched; the application-level API review is recorded transparently and does
+  not impose an artificial build-version block.
+
+The exact corresponding source locations and SHA-256 values for the core/runtime
+components are recorded in SOURCE_REVISION_MANIFEST.json, SOURCE_REVISION_REGISTER_RU.txt,
+component notices and release/BINARY_SHA256_2026-12-01.txt. Genesis Plus GX prohibits
+commercial sale/use; this release is free and non-commercial. Keep the upstream notices,
+source references and corresponding source/build materials with the distribution.
+This file is a component inventory, not legal advice or a legal certification.

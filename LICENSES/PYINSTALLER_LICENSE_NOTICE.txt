@@ -1,0 +1,23 @@
+PYINSTALLER 6.22.3 — LICENSE NOTICE
+===================================
+
+Component: build-time PyInstaller, pinned in requirements-build.txt to 6.22.3.
+Official license documentation: https://pyinstaller.org/en/v6.22.3/license.html
+Upstream license file: https://github.com/pyinstaller/pyinstaller/blob/v6.22.3/COPYING.txt
+
+PyInstaller is licensed under GNU GPL version 2 or (at your option) any later version.
+The following Bootloader Exception is part of its license grant:
+
+Bootloader Exception
+--------------------
+In addition to the permissions in the GNU General Public License, the authors give you
+unlimited permission to link or embed compiled bootloader and related files into
+combinations with other programs, and to distribute those combinations without any
+restriction coming from the use of those files. (The General Public License restrictions
+do apply in other respects; for example, they cover modification of the files, and
+distribution when not linked into a combined executable.)
+
+Selected PyInstaller run-time hooks are licensed under Apache License 2.0. Full license
+text is bundled as APACHE-2.0.txt. The full GNU GPL version 2 text is bundled as
+GPL-2.0.txt. This notice documents the relevant grant; it does not relicense any other
+bundled dependency, and any separate runtime component keeps its own license terms.

@@ -1,0 +1,37 @@
+UnRAR — LICENSE FOR USE AND DISTRIBUTION
+========================================
+Inventory note: bundled component `tools/unrar/UnRAR64.dll`; observed file version 7.23.0.
+The DLL's exact build provenance has not been independently verified. This notice follows the
+current upstream `pmachapman/unrar` license text reviewed on 2026-10-18 and must be applied only
+if the bundled binary is covered by these terms.
+
+----------------------------------------------------------------------
+UnRAR - free utility for RAR archives
+
+License for use and distribution of FREE portable version
+
+The source code of UnRAR utility is freeware. This means:
+
+1. All copyrights to RAR and the utility UnRAR are exclusively owned by the author - Alexander Roshal.
+
+2. UnRAR source code may be used in any software to handle RAR archives without limitations free of charge, but cannot be used to develop RAR (WinRAR) compatible archiver and to re-create RAR compression algorithm, which is proprietary.
+
+Distribution of modified UnRAR source code in separate form or as a part of other software is permitted, provided that full text of this paragraph, starting from "UnRAR source code" words, is included in license, or in documentation if license is not available, and in source code comments of resulting package.
+
+3. The UnRAR utility may be freely distributed. It is allowed to distribute UnRAR inside of other software packages.
+
+4. THE RAR ARCHIVER AND THE UnRAR UTILITY ARE DISTRIBUTED "AS IS". NO WARRANTY OF ANY KIND IS EXPRESSED OR IMPLIED. YOU USE AT YOUR OWN RISK. THE AUTHOR WILL NOT BE LIABLE FOR DATA LOSS, DAMAGES, LOSS OF PROFITS OR ANY OTHER KIND OF LOSS WHILE USING OR MISUSING THIS SOFTWARE.
+
+5. Installing and using the UnRAR utility signifies acceptance of these terms and conditions of the license.
+
+6. If you don't agree with terms of the license you must remove UnRAR files from your storage devices and cease to use the utility.
+
+Thank you for your interest in RAR and UnRAR.
+
+Alexander L. Roshal
+----------------------------------------------------------------------
+
+Upstream license text:
+https://raw.githubusercontent.com/pmachapman/unrar/master/license.txt
+
+Important: this component is used here only for extraction. Do not use it to develop a RAR/WinRAR-compatible archiver or to re-create the proprietary RAR compression algorithm. This notice does not establish the exact source build of the bundled DLL. If that DLL is replaced, re-check the license against the exact upstream version and preserve the applicable notice.

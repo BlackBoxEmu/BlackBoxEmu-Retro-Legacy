@@ -1,0 +1,21 @@
+BLACKBOXEMU RETRO LEGACY — ORIGINAL PROJECT SOURCE LICENSE
+===========================================================
+
+Copyright © 2026 XITRbIY
+BlackBoxEmu Retro Legacy V2.0
+
+Unless a file or component is expressly identified as third-party material,
+the original BlackBoxEmu source code, frontend, GUI code and original project
+documentation contained in this release are licensed under:
+
+  GNU GENERAL PUBLIC LICENSE, Version 3 (GPLv3)
+
+The complete license text is included as:
+  LICENSES/GPL-3.0.txt
+
+This grant covers only original BlackBoxEmu material. Third-party components
+are not relicensed by this notice and remain under their respective licenses.
+The bundled Genesis Plus GX core has separate upstream conditions, including
+free, non-commercial distribution only; see
+LICENSES/GENESIS_PLUS_GX_UPSTREAM_CORE_LICENSE.txt. This source license does not
+remove or reduce those third-party conditions.

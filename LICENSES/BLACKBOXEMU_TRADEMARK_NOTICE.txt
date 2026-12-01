@@ -1,0 +1,8 @@
+BLACKBOXEMU NAME AND BRAND NOTICE
+=================================
+
+The name “BlackBoxEmu”, the BlackBoxEmu logo and the project's visual identity identify the official BlackBoxEmu Retro Legacy project. Copyright and license notices for original project materials are in BLACKBOXEMU_COPYRIGHT_NOTICE.txt and BLACKBOXEMU_SOURCE_LICENSE.txt.
+
+The GNU GPLv3 license permits users to modify, fork, rename and redistribute GPL-covered source under its terms. This notice does not prohibit those rights, add restrictions to GPL-covered code, or claim ownership of third-party names and marks.
+
+A modified fork should use a distinct product name and branding where needed to avoid confusion. Do not falsely represent a modified build as the unmodified official BlackBoxEmu release or imply that the original project endorses it.

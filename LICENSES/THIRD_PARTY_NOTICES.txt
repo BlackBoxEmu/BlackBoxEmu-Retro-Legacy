@@ -1,0 +1,157 @@
+BLACKBOXEMU V2.0 — THIRD-PARTY COMPONENT NOTICES
+==================================================
+Release date: 2026-12-01 | Notice/source metadata review: 2026-12-01 | Previous full audit: 2026-10-26
+Distribution: free, non-commercial Windows x64 ONEFILE
+
+BLACKBOXEMU ORIGINAL MATERIAL
+----------------------------
+Original BlackBoxEmu frontend/source and original documentation, except identified
+third-party material: GNU GPLv3, Copyright © 2026 XITRbIY. See
+BLACKBOXEMU_SOURCE_LICENSE.txt and GPL-3.0.txt. This does not relicense third-party code.
+
+GENESIS PLUS GX
+---------------
+Bundled file: cores/genesis_plus_gx_libretro.dll
+Version marker: v1.7.4 / b7e79b3
+Pinned source commit: b7e79b3641eb2e322c5ba29903352e115887e83c
+Source: https://github.com/ekeeke/Genesis-Plus-GX/tree/b7e79b3641eb2e322c5ba29903352e115887e83c
+Full upstream aggregate license reference:
+https://raw.githubusercontent.com/ekeeke/Genesis-Plus-GX/b7e79b3641eb2e322c5ba29903352e115887e83c/LICENSE.txt
+The primary license prohibits sale and use in a commercial product or activity.
+This release is distributed gratis for non-commercial use. A concise extract of the
+primary license block and the Windows x64/libretro-relevant third-party notices is in
+GENESIS_PLUS_GX_UPSTREAM_CORE_LICENSE.txt. The upstream aggregate file also includes
+GameCube/Wii-specific port notices that are not part of this Windows x64 libretro DLL.
+Full GPL/LGPL license texts cited by the extract are supplied separately in LICENSES/.
+
+BSNES
+-----
+Bundled file: cores/bsnes_libretro.dll
+SHA-256: 75f6dc0660616e9d8b7c826e8d8cab6fe122301ef20b4cec4db1230a43f205a8
+Embedded version: 115.1; PE timestamp: 2026-10-07 05:30:59 UTC.
+License: GNU GPLv3-or-later; see BSNES_UPSTREAM_LICENSE.txt and GPL-3.0.txt.
+Embedded upstream project URL: https://github.com/bsnes-emu/bsnes/
+Libretro core repository: https://github.com/libretro/bsnes-libretro
+Dated source anchor: https://github.com/libretro/bsnes-libretro/commit/78474e5d39f58872dc21aca18cf9eb583b147fe7
+The same commit is present in bsnes upstream history: https://github.com/bsnes-emu/bsnes/commit/78474e5d39f58872dc21aca18cf9eb583b147fe7
+The DLL does not embed a Git commit ID. The date-correlated source anchor is traceability
+information, not proof that this exact commit produced the binary.
+Also contains permissively licensed libco/nall/ruby/hiro components and third-party
+SameBoy (Expat/MIT) and Blargg NTSC filter (LGPL-2.1-or-later) notices; see
+SAMEBOY_EXPAT_LICENSE.txt and BSNES_BLARGG_NTSC_NOTICE.txt.
+
+NESTOPIA
+--------
+Bundled file: cores/nestopia_libretro.dll
+SHA-256: e8e6b8d4e036f63efa30e3ed628007557b7bf5baf1f102d067b2bad98922410b
+Embedded version/source marker: 2.0.0 b9fdc9c.
+License: GPL-2.0-or-later (the README at the pinned source commit says so); see GPL-2.0.txt.
+The same pinned upstream README lists nes_ntsc, Copyright (c) 2006-2007 Shay Green, under LGPL-2.1-or-later; the full license text is LGPL-2.1.txt. This Nestopia notice is separate from the Blargg NTSC notice for bsnes.
+Source repository: https://github.com/libretro/nestopia
+Resolved immutable commit: https://github.com/libretro/nestopia/commit/b9fdc9c4e6d374abacd1a678ae46ec7f963ef59a
+Source snapshot: https://github.com/libretro/nestopia/archive/b9fdc9c4e6d374abacd1a678ae46ec7f963ef59a.zip
+Upstream COPYING at the revision: https://raw.githubusercontent.com/libretro/nestopia/b9fdc9c4e6d374abacd1a678ae46ec7f963ef59a/COPYING
+
+SDL2 / PYSDL2 / LIBRETRO API
+----------------------------
+SDL2.dll is SDL 2.32.10 for Windows x64. Upstream release tag commit: 5d249570393f7a37e037abf22cd6012a4cc56a71.
+SHA-256: b37740a72a7a9706216df9f0134894bb7a850b356fd149398c67d874cbcfacb4. Source input archive SHA-256: 6db03f53638174815e2b2424be69a302a94718d3a2c0da8772e463be0ce16547.
+The supplied DLL's embedded debug path identifies SDL2-2.32.10; its exact upstream-package
+byte identity has not been independently confirmed. License: zlib; see SDL2_ZLIB_LICENSE.txt,
+SDL2_RUNTIME_README.txt and SDL2_RELEASE_METADATA.txt. PySDL2 0.9.17 is a separate ctypes
+wrapper distributed under the upstream public-domain grant; see https://github.com/py-sdl/py-sdl2
+and https://pypi.org/project/PySDL2/0.9.17/. It is not the license for SDL2.dll itself.
+The libretro API header uses the MIT-style notice in LIBRETRO_API_MIT_LICENSE.txt.
+
+7-ZIP EXTRA / UNRAR
+-------------------
+7-Zip Extra 26.06 (upstream history date 2026-11-06; GitHub release published
+2026-11-07) is bundled as the Windows x64 files tools/7z/7za.exe, 7za.dll and
+7zxa.dll. The received 7z2606-extra.7z SHA-256 exactly matches the hash published
+for the official ip7z release asset. 7ZIP_EXTRA_LICENSE.txt is byte-for-byte the
+upstream License.txt; 7ZIP_EXTRA_README.txt, 7ZIP_EXTRA_HISTORY.txt,
+7ZIP_EXTRA_SOURCE_OFFER.txt and 7ZIP_EXTRA_METADATA.txt document license scope,
+source availability, release history and payload identity. The exact matching
+upstream source package is 7z2606-src.7z on the official 26.06 release page.
+The separate tools/unrar/UnRAR64.dll reports file version 7.23.0. Its notice allows
+distribution inside other packages and prohibits developing a RAR/WinRAR-compatible
+archiver or re-creating the proprietary RAR compression algorithm. BlackBoxEmu uses it
+for extraction only. The provided DLL's exact build provenance is not independently
+confirmed; do not claim a source-build match based solely on its version resource.
+
+PYTHON / PYQT5 / QT / PYINSTALLER
+---------------------------------
+Build dependency versions: Python x64 3.13 (preferred) or 3.14 (fallback), PyQt5 5.15.11,
+PyQt5-Qt5 5.15.2, PyQt5-sip >=12.15,<13 (the range declared by PyQt5 5.15.11),
+PySDL2 0.9.17 and PyInstaller 6.22.3. The exact installed PyQt5-sip version is recorded
+in LICENSES/RUNTIME_BUILD_MANIFEST.txt for each generated EXE. PyQt5 is GPLv3 or Riverbank Commercial License;
+this release relies on the GPL option and does not claim a Riverbank commercial license.
+Qt module license files are collected from the exact build environment. The spec requires
+license inputs from the build environment or explicit LGPLv3 metadata plus canonical texts.
+See PYQT5_LICENSE_NOTICE.txt, QT_LICENSE_NOTICE.txt, PYINSTALLER_LICENSE_NOTICE.txt and
+PSF-2.0.txt. PyInstaller is GPL-2.0-or-later with its bootloader exception; selected runtime
+hooks are Apache-2.0. Upstream: https://pyinstaller.org/en/v6.22.3/license.html
+
+QT SECURITY API SCOPE NOTE
+-------------------------
+The tested Windows build uses PyQt5 5.15.11 and PyQt5-Qt5 5.15.2. The Qt advisory for
+CVE-2025-4211 concerns QDir::tempPath(), QTemporaryDir, QTemporaryFile and
+QStandardPaths::TempLocation on Windows. A direct scan of BlackBoxEmu source found no
+calls to those APIs; its own temporary-file work uses Python tempfile. QSvgRenderer in
+gui/status_bar.py receives only fixed embedded status-icon SVG strings. This is a scoped
+application-source review, not a claim that Qt 5.15.2 contains the upstream patch or a
+complete review of indirect Qt internals. The tested dependency pin remains in place and
+the PyInstaller spec records the actual runtime; the build is not blocked by a version
+string check. See QT_LICENSE_NOTICE.txt for the advisory and source reference.
+
+SOURCE-CODE REFERENCES
+----------------------
+Genesis Plus GX: exact project-pinned commit is listed above. Nestopia: the DLL embeds
+version 2.0.0 and commit prefix b9fdc9c, resolved above to an immutable commit. The DLL
+hashes are also recorded in config/core_manifest.json as integrity checks, not source proofs. mGBA: the
+DLL embeds version 0.11-212 and the full commit 7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6.
+bsnes: the DLL embeds version 115.1 and its upstream project URL; the dated commit anchor
+is documented but exact source-to-binary correspondence is not proven. The separate
+LICENSES/SOURCE_REVISION_MANIFEST.json records the evidence level and exact DLL hashes.
+Hashes identify the delivered binaries; hashes alone do not prove source revision.
+When redistributing GPL/MPL core binaries, provide the corresponding source snapshots or
+another legally valid source-access method, plus required notices and relevant modifications.
+
+ROM files for commercial games, BIOS firmware and user-created palettes are not included.
+BlackBoxEmu is not an official product of Sega or Nintendo. This file is a notice inventory,
+not a legal opinion or certification.
+
+
+SOURCE REFERENCES AND BINARY IDENTIFICATION
+------------------------------------------
+The source/build package includes the original BlackBoxEmu source, bridge.c, full license
+texts, exact upstream commit/archive references, the runtime build script/spec and a
+consolidated SHA-256 inventory at release/BINARY_SHA256_2026-12-01.txt.
+
+For Genesis Plus GX, Nestopia and mGBA, pinned upstream source revisions are identified
+in LICENSES/SOURCE_REVISION_MANIFEST.json. The bsnes DLL has no embedded Git commit ID; its
+version, timestamp and dated upstream source anchor are recorded without claiming an exact
+source-to-binary match. For bsnes, source-to-binary correspondence has not been independently verified. Qt/PyQt source archive locations and SHA-256 values are in QT_LICENSE_NOTICE.txt
+and PYQT5_LICENSE_NOTICE.txt. The Windows build generates LICENSES/RUNTIME_BUILD_MANIFEST.txt
+with the exact Qt runtime version and DLL inventory.
+
+SHA-256 values identify the exact supplied binary bytes and protect integrity during
+transfer. They do not independently prove a source revision or reproducible build. Keep
+the referenced source snapshots, build patches/configurations, notices and runtime manifest
+with the release materials required by the relevant GPL/MPL/LGPL licenses. The project is
+distributed free of charge and non-commercially, consistent with the Genesis Plus GX
+condition. This notice inventory is not legal advice or certification.
+
+## mGBA Libretro Core
+
+Bundled file: cores/mgba_libretro.dll
+Embedded version: 0.11-212-7a12d6d
+Embedded full source commit: 7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6
+License: Mozilla Public License 2.0 (MPL-2.0); see MPL-2.0.txt and MGBA_UPSTREAM_CORE_NOTICE.txt.
+Upstream project: https://github.com/mgba-emu/mgba
+Source commit: https://github.com/mgba-emu/mgba/commit/7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6
+Source snapshot: https://github.com/mgba-emu/mgba/archive/7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6.zip
+Libretro documentation: https://docs.libretro.com/library/mgba/
+SHA-256: 73d4b60e868f847da9d91e591591f8f334cdd69fc4fd8710e6b6850b647adffb
+
+The supplied DLL embeds its version and full Git commit identifier. Its hash identifies the exact delivered binary. Distributors must still provide the corresponding MPL-2.0 source/covered files and notices as required by MPL-2.0. No mGBA BIOS or game ROM is included.

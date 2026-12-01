@@ -1,0 +1,46 @@
+# Python cache / environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+.pytest_cache/
+.mypy_cache/
+
+# Generated Windows/runtime binaries (keep them local; never commit them)
+*.dll
+*.exe
+*.pyd
+*.lib
+*.obj
+*.pdb
+*.so
+*.dylib
+
+# Build products, logs and temporary data
+/build/
+build/temp/
+build/logs/
+dist/
+*.log
+*.tmp
+*.pending.dll
+
+# User data / emulation state
+saves/
+states/
+logs/
+screenshots/
+*.sav
+*.state
+*.srm
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Internal development-only release notes
+PROJECT_PASSPORT_RU.txt

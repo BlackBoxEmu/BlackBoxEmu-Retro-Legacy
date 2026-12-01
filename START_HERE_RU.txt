@@ -1,0 +1,25 @@
+BLACKBOXEMU V2.0 — БЫСТРЫЙ СТАРТ
+===============================
+Снимок RELEASE FINISH · 01.12.2026 · Windows x64
+
+1. Распакуйте весь пакет в постоянную папку, например C:\Games\BlackBoxEmu_V2.0.
+2. Не запускайте проект непосредственно из ZIP/WinRAR или временного каталога.
+3. Подготовьте Windows x64, Python 3.13 x64 (3.14 x64 — резервный вариант),
+   MinGW-w64 GCC x64 и зависимости из requirements-build.txt.
+4. Проверьте наличие runtime DLL/EXE компонентов. Source-only версия на GitHub
+   не содержит их: перечень путей и upstream-условия приведены в README.md.
+5. Запустите verify_project.bat: он выполняет 86 regression tests и release preflight.
+6. Запустите build_blackbox_exe.bat: он пересобирает native bridge и создаёт
+   dist\BlackBoxEmu.exe и dist\BlackBoxEmu_SHA256.txt.
+
+ДОСТУПНЫЕ BAT
+-------------
+build_blackbox_exe.bat
+rebuild_video_bridge.bat
+verify_project.bat
+run_full_diagnostics.bat
+
+Папка build отсутствует в исходном архиве и создаётся BAT-файлами автоматически
+для временных файлов и журналов. Постоянные release manifests находятся в release\.
+ROM, BIOS и пользовательские сохранения в пакет не включены. Сделайте резервную
+копию saves перед тестированием.

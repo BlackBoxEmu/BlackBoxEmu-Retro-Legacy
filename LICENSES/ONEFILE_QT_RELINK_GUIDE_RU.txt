@@ -1,0 +1,67 @@
+BLACKBOXEMU V2.0 — РУКОВОДСТВО ПО QT LGPLv3 И СОХРАНЕНИЮ ONEFILE
+Дата документа: 01.12.2026
+
+НАЗНАЧЕНИЕ
+----------
+Проект сохраняет PyInstaller ONEFILE. Qt DLL собираются из активной среды PyQt5 и
+встраиваются в один EXE. При запуске загрузчик PyInstaller извлекает их во временную
+рабочую папку. Поэтому простое помещение другой Qt DLL рядом с готовым EXE не заменяет
+встроенную библиотеку.
+
+ЗАКРЕПЛЁННАЯ СРЕДА
+-----------------
+PyQt5 bindings: 5.15.11 (GPLv3 path in this project).
+PyQt5-Qt5 Windows x64: 5.15.2 (LGPLv3).
+PyQt5-sip: >=12.15,<13.
+Точные версии фактически собранного runtime и список DLL записываются в
+LICENSES/RUNTIME_BUILD_MANIFEST.txt.
+
+ОФИЦИАЛЬНЫЕ ИСХОДНИКИ И ХЭШИ
+----------------------------
+PyQt5 5.15.11 source:
+https://pypi.org/project/PyQt5/5.15.11/#files
+SHA-256: fda45743ebb4a27b4b1a51c6d8ef455c4c1b5d610c90d2934c7802b5c1557c52
+
+Qt 5.15.2 source archive:
+https://download.qt.io/archive/qt/5.15/5.15.2/single/qt-everywhere-src-5.15.2.tar.xz
+SHA-256: 3a530d1b243b5dec00bc54937455471aaa3e56849d2593edb8ded07228202240
+
+ПОРЯДОК ПЕРЕСБОРКИ С ИЗМЕНЁННОЙ QT DLL
+--------------------------------------
+1. Получить corresponding source Qt версии, записанной в RUNTIME_BUILD_MANIFEST,
+   включая все применённые патчи и настройки сборки.
+2. Собрать или получить ABI-совместимый Qt runtime с требуемыми изменениями.
+3. Создать отдельную копию Windows x64 build environment с PyQt5 5.15.11.
+4. Заменить Qt runtime в этой среде, сохранив совместимые имена DLL, модули и plugins.
+5. Запустить build_blackbox_exe.bat. Скрипт собирает ONEFILE из активной среды и
+   формирует новый LICENSES/RUNTIME_BUILD_MANIFEST.txt.
+6. Проверить, что manifest содержит ожидаемые Qt DLL, версии и SHA-256, затем запустить
+   EXE на Windows x64 и проверить UI, звук, видео, ввод, ROM/BIOS и сохранения.
+
+ЭТО НЕ HOT-SWAP
+---------------
+Нельзя обещать, что пользователь может положить изменённую Qt DLL рядом с уже собранным
+ONEFILE EXE и заменить встроенную библиотеку. Для обновления Qt runtime пересобирается
+сам ONEFILE EXE из изменённой build environment.
+
+CVE-2025-4211 — ОБЛАСТЬ ПРИМЕНЕНИЯ
+---------------------------------
+Официальное advisory Qt относится к QDir::tempPath(), QStandardPaths::TempLocation,
+QTemporaryDir и QTemporaryFile на Windows. В исходниках BlackBoxEmu прямые вызовы этих
+API не найдены; приложение использует Python tempfile. QtSvg получает встроенные
+строки иконок, а не внешние SVG от пользователя. Это ограниченный source-level review,
+а не утверждение, что Qt 5.15.2 исправлен upstream или что косвенное использование
+внутри библиотек невозможно.
+
+ОФИЦИАЛЬНЫЕ ССЫЛКИ
+------------------
+Qt LGPL obligations: https://www.qt.io/development/open-source-lgpl-obligations
+CVE-2025-4211: https://www.qt.io/blog/security-advisory-improper-link-resolution-before-file-access-in-qfilesystemengine-on-windows
+PyQt5 package: https://pypi.org/project/PyQt5/5.15.11/
+PyQt5-Qt5 Windows runtime: https://pypi.org/project/PyQt5-Qt5/5.15.2/
+Qt 5.15.2 source: https://download.qt.io/archive/qt/5.15/5.15.2/single/
+
+В релизный комплект входят LGPL-3.0.txt, QT_LICENSE_NOTICE.txt, исходный код проекта,
+сборочный spec/BAT и этот relink guide. Сохраняйте соответствующие исходники Qt/PyQt,
+патчи и runtime manifest вместе с материалами релизной версии. Этот документ описывает
+технический процесс проекта и не является юридическим заключением.

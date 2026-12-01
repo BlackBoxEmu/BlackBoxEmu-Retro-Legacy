@@ -1,0 +1,45 @@
+BLACKBOXEMU — xBRZ SHADER ATTRIBUTION / LICENSE NOTICE
+=======================================================
+
+The following bundled shaders contain a modified/ported implementation based on
+xBRZ / xBRZ-Freescale shader code published in the libretro GLSL shader collection:
+
+- shaders/xBRZ freescale.glsl
+- shaders/xBRZ+Black & White CRT Curved.glsl
+- shaders/xBRZ_CRT_Trinitron.glsl
+
+UPSTREAM REFERENCE
+------------------
+libretro/glsl-shaders xbrz-freescale.glsl:
+https://github.com/libretro/glsl-shaders/blob/master/xbrz/shaders/xbrz-freescale.glsl
+
+The upstream xBRZ-Freescale source documents two relevant license components:
+1) Hyllian's xBR-vertex code and texel-mapping portions under an MIT-style license.
+2) xBRZ / HqMAME / DeSmuME-derived portions under the GNU General Public License v3,
+   with the special MAME linking exception stated in the upstream source.
+
+BlackBoxEmu's bundled xBRZ files are modified for this project's GLSL interface and
+include BlackBoxEmu-specific parameters/effects. These xBRZ-derived shader sources
+are treated as third-party-derived material and are not claimed as BlackBoxEmu-only
+proprietary source.
+
+The applicable license texts and attribution are retained in this LICENSES directory.
+See:
+- LICENSES/GPL-3.0.txt
+- LICENSES/SHADERS_XBRZ_NOTICE.txt
+
+The upstream notice states that the Hyllian copyright/permission notice must be kept
+in copies or substantial portions of the corresponding code. The relevant attribution
+is therefore preserved here for this distribution.
+
+OTHER SHADERS
+-------------
+SABR.glsl, ScaleHQ.glsl, NEDI.glsl and NNEDI3.glsl in this release are marked in-file
+as "BlackBoxEmu ... inspired" implementations and are not presented as copied source
+from the libretro shader repositories. CRT Royale.glsl is also retained as the existing
+BlackBoxEmu implementation rather than being represented as an upstream crt-royale
+source file.
+
+This notice is a release attribution record, not a legal opinion. When changing a
+shader's origin or replacing it with upstream source, update this file and the exact
+license set accordingly.

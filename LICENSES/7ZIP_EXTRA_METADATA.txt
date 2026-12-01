@@ -1,0 +1,30 @@
+7-Zip Extra runtime metadata for BlackBoxEmu V2.0
+Version: 26.06
+Component name: 7-Zip Extra: 26.06
+Release date: 2026-11-06
+GitHub release published: 2026-11-07
+SourceForge asset timestamp: 2026-11-08
+Architecture: Windows x64 (PE32+ / AMD64)
+Source package: 7z2606-extra.7z
+Source package SHA-256 (received archive): 396c180f12d2247c24b0b1fcd482c6fc2a2700f61211ffede1061dd971f5e104
+Source package SHA-256 (official GitHub release): 396c180f12d2247c24b0b1fcd482c6fc2a2700f61211ffede1061dd971f5e104
+Official release listing: https://github.com/ip7z/7zip/releases/tag/26.06
+Official SourceForge release folder: https://sourceforge.net/projects/sevenzip/files/7-Zip/26.06/
+Official asset name: 7z2606-extra.7z
+Official asset SHA-256: 396c180f12d2247c24b0b1fcd482c6fc2a2700f61211ffede1061dd971f5e104
+Matching upstream source archive: 7z2606-src.7z
+Matching upstream source archive SHA-256: e0364d39e8208557d939472c9a12d02ed1c12f45ca402e3b408bcaa63b36dd93
+Matching upstream source archive URL: https://github.com/ip7z/7zip/releases/download/26.06/7z2606-src.7z
+SHA-256 (tools/7z/7za.exe): dd3757f31c97e33776f2590317d4fb12f2da075db3dbb1e3f94d0f2a01d84ffa
+SHA-256 (tools/7z/7za.dll): 2fcf9cea76d55f16c8c9113b63ffb82c66e96bc679b22459436031c252916551
+SHA-256 (tools/7z/7zxa.dll): 25b19512a0482bca7db4b3e000f41ebe25bed40225dee4ccb86417b7e35a4f57
+SHA-256 (LICENSES/7ZIP_EXTRA_LICENSE.txt): 39d2187b942cc88818dd959e53c6b7dddd152097a42061467c4d56050168d646
+SHA-256 (LICENSES/7ZIP_EXTRA_README.txt): 2c4ff75bfd65fb994b51d68f579b8d64ba9199c72b4cd88af0103f8bea390d03
+SHA-256 (LICENSES/7ZIP_EXTRA_HISTORY.txt): 48f1715bba8b10ef8f9d3acdb895f34b805f6814df93b4aef8f68d58cc1016e2
+SHA-256 (LICENSES/7ZIP_EXTRA_SOURCE_OFFER.txt): 4ea1d13332bed037194e62ce4602e317b6597c8a6c33753f87912229b31eb7cb
+Runtime use: tools/7z/7za.exe is invoked for archive listing/extraction; it is the standalone console build with reduced format support.
+Payload: x64/7za.exe, x64/7za.dll and x64/7zxa.dll from the supplied 7z2606-extra.7z archive.
+License: upstream License.txt is copied byte-for-byte into LICENSES/7ZIP_EXTRA_LICENSE.txt. The executable uses LGPL plus BSD 3-Clause/BSD 2-Clause notices; other Extra files are LGPL. LGPL-2.1.txt and BSD notices in the upstream License.txt are distributed with the project.
+Source availability: the exact 7z2606-src.7z source package is published on the official 26.06 release page; see LICENSES/7ZIP_EXTRA_SOURCE_OFFER.txt. It is not embedded in this runtime bundle.
+UnRAR is a separate component and retains its separate UNRAR_LICENSE.txt.
+Provenance boundary: the received archive SHA-256 exactly matches the SHA-256 published on the official ip7z GitHub 26.06 release and SourceForge asset page. The payload file hashes are pinned below; this records integrity/provenance, not a claim of Authenticode signing.

@@ -1,0 +1,86 @@
+QT 5 — LICENSE, RUNTIME AND SECURITY NOTICE
+===========================================
+
+Component: Qt 5 shared libraries supplied through the PyQt5-Qt5 Windows runtime
+used by the BlackBoxEmu Windows x64 build. Qt is separate from PyQt5 Python bindings:
+PyQt5 bindings are GPLv3 or Riverbank Commercial; the Qt runtime is LGPLv3.
+
+PINNED AND TESTED WINDOWS BUILD SET
+-----------------------------------
+PyQt5 Python bindings: 5.15.11
+PyQt5-Qt5 Windows x64 wheel: 5.15.2
+Wheel: PyQt5_Qt5-5.15.2-py3-none-win_amd64.whl
+PyPI: https://pypi.org/project/PyQt5-Qt5/5.15.2/
+Wheel SHA-256:
+750b78e4dba6bdf1607febedc08738e318ea09e9b10aea9ff0d73073f11f6962
+
+The project intentionally retains this tested Windows x64 dependency pair. The
+PyInstaller spec does not reject the pinned Qt runtime by comparing a version string.
+The real QT_VERSION_STR, PyQt5/PyQt5-Qt5 package versions, Qt DLL inventory and license
+source mode are captured in LICENSES/RUNTIME_BUILD_MANIFEST.txt by each Windows build.
+That generated manifest is authoritative for the runtime actually included in an EXE.
+
+CVE-2025-4211 — APPLICATION API SCOPE REVIEW
+--------------------------------------------
+Qt's official advisory describes an improper temporary-path resolution issue in
+QFileSystemEngine on Windows. The affected public API is QDir::tempPath() and APIs
+using it, including QStandardPaths with TempLocation, QTemporaryDir and QTemporaryFile.
+Qt lists Qt 5.15.18 and earlier as affected and Qt 5.15.19 as fixed.
+Advisory: https://www.qt.io/blog/security-advisory-improper-link-resolution-before-file-access-in-qfilesystemengine-on-windows
+
+The BlackBoxEmu source audit found no direct use of:
+- QDir::tempPath()
+- QTemporaryDir or QTemporaryFile
+- QStandardPaths::TempLocation
+The application uses Python's tempfile facilities for its own temporary-file tasks.
+The QtSvg/QSvgRenderer call in gui/status_bar.py receives fixed, application-embedded
+status-icon SVG strings; it does not load user-provided SVG files. These are findings
+about the application's direct source-level API usage, not a claim that the Qt runtime
+has been patched or that indirect Qt internals can never reach the affected code.
+
+PyPI release 5.15.19 is available, but its PyQt5-Qt5 release files do not include a
+Windows x64 wheel. Replacing the tested Windows runtime with a guessed package pin would
+make the build non-reproducible; preparing a patched Windows Qt runtime would require a
+separate Qt build and matching PyQt5 ABI validation. Therefore this release keeps the
+known tested Windows dependency pair, records the advisory and its direct API scope, and
+does not fail the build solely on a version-string threshold. This notice does not claim
+that Qt 5.15.2 contains the upstream CVE fix or provide a vendor security certification.
+
+CORRESPONDING QT SOURCE
+-----------------------
+Official Qt source archive: qt-everywhere-src-5.15.2.tar.xz
+https://download.qt.io/archive/qt/5.15/5.15.2/single/qt-everywhere-src-5.15.2.tar.xz
+SHA-256:
+3a530d1b243b5dec00bc54937455471aaa3e56849d2593edb8ded07228202240
+Archive size: 586,690,220 bytes.
+This identifies the official Qt source archive corresponding to the pinned runtime
+reference. The archive is not embedded in this compact project package; its exact URL,
+version and SHA-256 are supplied so the source can be retrieved and verified.
+
+ONEFILE AND LGPLv3 RELINKING
+----------------------------
+The packaging mode remains PyInstaller ONEFILE. Qt shared libraries are collected from
+the active PyQt5/Qt5 build environment and embedded in the EXE; the PyInstaller bootloader
+extracts them when the application runs. A Qt DLL placed beside an already-built ONEFILE
+EXE does not replace the embedded runtime.
+
+The project provides the build source, .spec, build script and
+LICENSES/ONEFILE_QT_RELINK_GUIDE_RU.txt. The documented replacement/rebuild route is:
+1. Obtain the corresponding Qt source for the version shown in
+   LICENSES/RUNTIME_BUILD_MANIFEST.txt, including any local changes.
+2. Prepare an ABI-compatible modified Qt runtime with the modules and plugins used by
+   PyQt5 and BlackBoxEmu.
+3. Replace the Qt runtime in a separate PyQt5 build environment.
+4. Run build_blackbox_exe.bat to rebuild the ONEFILE EXE from the modified environment.
+5. Confirm the runtime manifest lists the modified Qt DLLs and test the rebuilt EXE.
+
+The build script and spec support rebuilding from the active Qt runtime; this procedure
+preserves ONEFILE and does not promise a side-by-side hot swap. The project package
+includes LGPL-3.0.txt, this notice, source references and the relinking guide. Retain the
+corresponding Qt source/build materials and the generated runtime manifest when
+redistributing an EXE. This is a technical license notice, not legal advice.
+
+Official Qt LGPL obligations:
+https://www.qt.io/development/open-source-lgpl-obligations
+Official Qt source archive index:
+https://download.qt.io/archive/qt/5.15/5.15.2/single/

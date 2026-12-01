@@ -1,0 +1,28 @@
+mGBA Libretro Core — Third-Party Component Notice
+
+Bundled binary: cores/mgba_libretro.dll
+SHA-256: 73d4b60e868f847da9d91e591591f8f334cdd69fc4fd8710e6b6850b647adffb
+Embedded version marker: 0.11-212-7a12d6d
+Embedded full Git commit: 7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6
+Declared upstream license: Mozilla Public License 2.0 (MPL-2.0)
+
+The mGBA project is maintained at:
+https://github.com/mgba-emu/mgba
+The immutable source revision recorded in this DLL is:
+https://github.com/mgba-emu/mgba/commit/7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6
+Source snapshot archive:
+https://github.com/mgba-emu/mgba/archive/7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6.zip
+Libretro core documentation:
+https://docs.libretro.com/library/mgba/
+
+The supplied DLL contains both the version marker and the full 40-character Git commit
+identifier. Its SHA-256 records the exact delivered binary. The commit identifier is
+source provenance metadata embedded by the upstream build; it is not a substitute for
+providing corresponding source when redistributing the binary.
+
+MPL-2.0 is a file-level copyleft license. Anyone redistributing this DLL or an EXE
+containing it must satisfy the applicable MPL-2.0 source-code, notice and license
+requirements for the covered files. See MPL-2.0.txt for the full license.
+
+No mGBA BIOS files or proprietary game ROMs are included. BIOS files are optional and
+are discovered locally by exact size and MD5; they are not bundled or redistributed.
