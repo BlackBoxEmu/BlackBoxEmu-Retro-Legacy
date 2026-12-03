@@ -7,9 +7,11 @@ syntax, corrupting %-format strings before Python can parse them.
 from __future__ import annotations
 
 import importlib
+import os
 import re
 import struct
 import sys
+from pathlib import Path
 from importlib.metadata import PackageNotFoundError, version
 
 EXPECTED_PACKAGES = {
@@ -19,6 +21,8 @@ EXPECTED_PACKAGES = {
     "PyInstaller": "6.22.3",
 }
 SUPPORTED_PYTHON = {(3, 13), (3, 14)}
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+BUNDLED_SDL2_DLL = PROJECT_ROOT / "SDL2.dll"
 # PyQt5 5.15.11 declares PyQt5-sip<13,>=12.15 in its upstream wheel metadata.
 SIP_MIN_VERSION = (12, 15, 0)
 SIP_MAX_VERSION = (13, 0, 0)
@@ -47,6 +51,20 @@ IMPORTS = {
 def main() -> int:
     errors: list[str] = []
     python_version = sys.version.split()[0]
+
+    # BlackBoxEmu ships the exact audited SDL2 runtime beside this project.
+    # Pin PySDL2 to that directory before importing sdl2; relying on PATH or
+    # another Python installation makes the build depend on machine state.
+    bundled_sdl2_available = BUNDLED_SDL2_DLL.is_file()
+    if bundled_sdl2_available:
+        os.environ["PYSDL2_DLL_PATH"] = str(PROJECT_ROOT)
+        print(f"[CHECK] PySDL2 runtime: project-local SDL2.dll ({PROJECT_ROOT})")
+    else:
+        # A GitHub source-only checkout intentionally has no native runtime files.
+        # Defer the SDL2 import until the build's explicit required-payload check,
+        # which reports the missing SDL2.dll by its exact project-relative path.
+        os.environ.pop("PYSDL2_DLL_PATH", None)
+        print(f"[DEFER] Project-local SDL2.dll is not staged yet: {BUNDLED_SDL2_DLL}")
     bits = struct.calcsize("P") * 8
     print(f"[CHECK] Interpreter: Python {python_version}, {bits}-bit")
 
@@ -71,6 +89,9 @@ def main() -> int:
             continue
         import_name = IMPORTS.get(distribution)
         if import_name:
+            if distribution == "PySDL2" and not bundled_sdl2_available:
+                print("[DEFER] PySDL2 native import will be checked after SDL2.dll is staged")
+                continue
             try:
                 importlib.import_module(import_name)
             except Exception as exc:

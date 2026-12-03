@@ -736,10 +736,12 @@ class SettingsPanel(QWidget, SettingsPagesMixin, SettingsShaderDialogsMixin):
                 self.tabs.setTabToolTip(index, tab_tooltip)
 
     def _tab_index_for_widget(self, widget):
-        if widget is not None:
+        # QObject senders (for example the SDL polling QTimer) are not valid
+        # QWidget children.  isAncestorOf() raises TypeError for those objects.
+        if isinstance(widget, QWidget) and hasattr(self, "tabs"):
             for index in range(self.tabs.count()):
                 page = self.tabs.widget(index)
-                if page is widget or (page is not None and page.isAncestorOf(widget)):
+                if page is widget or (isinstance(page, QWidget) and page.isAncestorOf(widget)):
                     return index
         current = int(self.tabs.currentIndex()) if hasattr(self, "tabs") else -1
         return current if current > 0 else -1
@@ -754,10 +756,16 @@ class SettingsPanel(QWidget, SettingsPagesMixin, SettingsShaderDialogsMixin):
             self.save_btn.setEnabled(True)
         if self.save_btn.text() != save_text:
             self.save_btn.setText(save_text)
-        try:
-            widget = self.sender()
-        except Exception:
-            widget = None
+        # Prefer an explicit QWidget supplied by programmatic callers.  Signal
+        # arguments are often ints/bools, and sender() can be a QTimer when
+        # controller capture is completed from the SDL polling loop.
+        widget = next((arg for arg in args if isinstance(arg, QWidget)), None)
+        if widget is None:
+            try:
+                sender = self.sender()
+            except Exception:
+                sender = None
+            widget = sender if isinstance(sender, QWidget) else None
         index = self._tab_index_for_widget(widget)
         if index > 0 and index not in self._dirty_settings_tabs:
             self._dirty_settings_tabs.add(index)
@@ -2598,7 +2606,9 @@ class SettingsPanel(QWidget, SettingsPagesMixin, SettingsShaderDialogsMixin):
         self._refresh_widget_style(edit)
         self._refresh_widget_style(button)
         self.controller_capture_target = None
-        self._mark_dirty()
+        # This handler runs from the SDL polling QTimer, not a Qt widget signal;
+        # pass the edited control so the correct Settings tab is marked dirty.
+        self._mark_dirty(edit)
         return True
 
     def has_controller_capture(self):

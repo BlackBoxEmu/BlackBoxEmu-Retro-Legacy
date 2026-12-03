@@ -2,6 +2,8 @@
 # Keep PyQt5 bindings and their bundled Qt runtime pinned as a compatible pair.
 # The actual compiled QT_VERSION_STR and Qt DLL inventory are recorded by the build spec.
 # Prepare the Python x64 environment manually; the BAT does not install packages.
+# SDL2.dll is bundled at the project root; the checker pins PYSDL2_DLL_PATH to it.
+# Do not install pysdl2-dll: it would add a second, machine-specific SDL2 runtime.
 PyQt5==5.15.11
 PyQt5-Qt5==5.15.2
 PyQt5-sip>=12.15,<13

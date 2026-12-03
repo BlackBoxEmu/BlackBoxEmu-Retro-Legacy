@@ -326,7 +326,10 @@ class CheatManagerDialog(_ThemedLibretroToolDialog):
     def _add_code(self):
         code = self.code_edit.text().strip()
         if not code:
-            QMessageBox.information(self, "BlackBoxEmu", "Введи код чита." if self.language == "RU" else "Enter a cheat code.")
+            self._show_cheat_notice(
+                "Введи код чита." if self.language == "RU" else "Enter a cheat code.",
+                title="Пустой код" if self.language == "RU" else "Empty code",
+            )
             return
         description = self.description_edit.text().strip() or f"Cheat {self.items.count() + 1}"
         row = self.items.currentRow()
@@ -374,12 +377,20 @@ class CheatManagerDialog(_ThemedLibretroToolDialog):
         self._show_import_success(count)
 
     def _show_import_success(self, count):
-        """Show import feedback using the framed System Information dialog style."""
+        """Show import feedback using the framed BlackBoxEmu notice style."""
         is_ru = self.language == "RU"
         message = (
             f"Добавлено читов: {int(count)}"
             if is_ru else f"Cheats added: {int(count)}"
         )
+        self._show_cheat_notice(
+            message,
+            title="Импорт читов" if is_ru else "Cheat import",
+        )
+
+    def _show_cheat_notice(self, message, title=None):
+        """Show concise cheat feedback in the active BlackBoxEmu theme."""
+        is_ru = self.language == "RU"
         # Keep this compact notice visually consistent with MainWindowDiagnosticsMixin
         # -> show_system_information(): same three theme palettes, title strip,
         # bordered content surface, bright foreground text and button treatment.
@@ -404,7 +415,9 @@ class CheatManagerDialog(_ThemedLibretroToolDialog):
 
         dialog = QDialog(self, Qt.Dialog | Qt.FramelessWindowHint)
         dialog.setObjectName("CheatImportNoticeDialog")
-        dialog.setWindowTitle("Импорт читов" if is_ru else "Cheat import")
+        dialog.setWindowTitle(
+            str(title or ("Уведомление" if is_ru else "Notice"))
+        )
         dialog.setAttribute(Qt.WA_TranslucentBackground, True)
         dialog.resize(410, 158)
 

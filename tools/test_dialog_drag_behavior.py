@@ -57,9 +57,9 @@ def main() -> int:
             "Existing License dialog drag behavior is preserved")
 
     tools = read("gui/main_window_libretro_tools.py")
-    import_notice = function_source(tools, "_show_import_success")
+    import_notice = function_source(tools, "_show_cheat_notice")
     require("enable_dialog_drag(dialog, title_bar, title_label)" in import_notice,
-            "Cheat import notification can be dragged from its header")
+            "Cheat import/empty-code notification can be dragged from its header")
     require("def mousePressEvent(self, event)" in tools
             and "self._dialog.move(event.globalPos() - self._drag_offset)" in tools,
             "Existing Libretro Cheats and Input Devices titlebar dragging is preserved")

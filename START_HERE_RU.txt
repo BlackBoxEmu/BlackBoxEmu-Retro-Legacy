@@ -1,25 +1,35 @@
-BLACKBOXEMU V2.0 — БЫСТРЫЙ СТАРТ
-===============================
-Снимок RELEASE FINISH · 01.12.2026 · Windows x64
+BLACKBOXEMU V2.0 — БЫСТРЫЙ СТАРТ ДЛЯ GITHUB SOURCE
+================================================
 
-1. Распакуйте весь пакет в постоянную папку, например C:\Games\BlackBoxEmu_V2.0.
-2. Не запускайте проект непосредственно из ZIP/WinRAR или временного каталога.
-3. Подготовьте Windows x64, Python 3.13 x64 (3.14 x64 — резервный вариант),
-   MinGW-w64 GCC x64 и зависимости из requirements-build.txt.
-4. Проверьте наличие runtime DLL/EXE компонентов. Source-only версия на GitHub
-   не содержит их: перечень путей и upstream-условия приведены в README.md.
-5. Запустите verify_project.bat: он выполняет 86 regression tests и release preflight.
-6. Запустите build_blackbox_exe.bat: он пересобирает native bridge и создаёт
-   dist\BlackBoxEmu.exe и dist\BlackBoxEmu_SHA256.txt.
+1. Клонируйте репозиторий или скачайте ZIP Code с GitHub.
+2. Помните: это исходный репозиторий, а не готовый runtime-комплект. DLL/EXE ядер, SDL2, 7-Zip Extra и UnRAR здесь нет.
+3. Перед сборкой получите соответствующие компоненты из разрешённых источников и разместите их по путям из README.md / README_RU.txt.
+4. Подготовьте Windows x64, Python 3.13 x64, MinGW-w64 GCC и зависимости из requirements-build.txt.
+5. Запустите build_blackbox_exe.bat.
+6. Для исходного аудита и всех регрессионных тестов запустите verify_project.bat.
 
-ДОСТУПНЫЕ BAT
--------------
-build_blackbox_exe.bat
-rebuild_video_bridge.bat
-verify_project.bat
-run_full_diagnostics.bat
+Внутренние заметки разработки и аудита в публичный репозиторий не включаются.
 
-Папка build отсутствует в исходном архиве и создаётся BAT-файлами автоматически
-для временных файлов и журналов. Постоянные release manifests находятся в release\.
-ROM, BIOS и пользовательские сохранения в пакет не включены. Сделайте резервную
-копию saves перед тестированием.
+Не добавляйте DLL, EXE, ROM, BIOS или личные сохранения в публичный Git. .gitignore исключает основные runtime-бинарники и локальные данные.
+
+
+СБОРКА WINDOWS x64 ONEFILE
+-------------------------
+В GitHub source-only пакете намеренно нет DLL, EXE, PYD, LIB, SDL2.dll и ядер libretro.
+Перед сборкой локально добавьте SDL2.dll в корень проекта; ядра genesis_plus_gx_libretro.dll,
+bsnes_libretro.dll, nestopia_libretro.dll и mgba_libretro.dll — в cores/;
+7za.exe, 7za.dll и 7zxa.dll — в tools/7z/; UnRAR64.dll — в tools/unrar/.
+bridge_wrapper.dll пересобирается автоматически из bridge.c при наличии MinGW-w64 GCC.
+Эти бинарные runtime-файлы не добавляйте в GitHub.
+
+Используйте Windows x64, Python 3.13 (предпочтительно) или 3.14,
+PyQt5==5.15.11, PyQt5-Qt5==5.15.2, PyQt5-sip>=12.15,<13,
+PySDL2==0.9.17, PyInstaller==6.22.3 и MinGW-w64 GCC в PATH.
+Зависимости перечислены в requirements-build.txt; BAT ничего не скачивает и не устанавливает.
+Сборщик устанавливает PYSDL2_DLL_PATH на корень проекта, чтобы PySDL2 использовал
+вашу локальную SDL2.dll, а не случайную DLL из PATH.
+
+Сборка: build_blackbox_exe.bat
+Проверка проекта: verify_project.bat
+Полная диагностика: run_full_diagnostics.bat
+Если не хватает локального runtime-файла, сборка остановится и назовёт его.

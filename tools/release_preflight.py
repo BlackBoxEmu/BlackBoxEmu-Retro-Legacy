@@ -81,7 +81,7 @@ REQUIRED_FILES.extend([
     "tools/test_mgba_foldout_theme_style.py",
     "tools/test_unified_core_settings_foldouts.py",
     "tools/test_bridge_ui_hooks.py",
-    "tools/test_source_text_hygiene.py",
+    "tools/test_source_text_hygiene.py", "tools/test_build_environment_sdl_path.py", "tools/test_cheat_empty_code_notice.py", "tools/test_controller_capture_dirty_sender.py",
     "tools/test_controller_input_state_reconcile.py",
     "tools/test_general_libretro_input_api.py",
     "tools/test_settings_game_tools_migration.py",
@@ -1014,6 +1014,12 @@ def main() -> int:
         and "native bridge rebuild failed" in build_bat
     )
     check(build_bat.count("pause") >= 2 and "goto :build_failed" in build_bat and "build_%build_date%.log" in build_bat and "blackbox_build_only=1" in build_bat and "build\\temp" in build_bat and "build\\logs" in build_bat and "runtime_tmp" not in build_bat and "dist\\blackboxemu.exe" in build_bat and "dist\\blackboxemu\\blackboxemu.exe" not in build_bat and "call build_bridge.bat" not in build_bat and "licenses\\sdl2_runtime_readme.txt" in build_bat and "licenses\\sdl2_release_metadata.txt" in build_bat and "tools\\check_native_bridge_exports.py" in build_bat and "native bridge is stale or missing required exports" not in build_bat and bridge_auto_rebuild_contract and "native guards in bridge.c are inactive until rebuild_video_bridge.bat succeeds" not in build_bat, "Build-window retention, project-local temp/log paths, ONEFILE target and SDL notices", "one EXE output; stale bridge is rebuilt from source, all exports are rechecked, and packaging still hard-stops on failure")
+    sdl_project_path_contract = (
+        'set "pysdl2_dll_path=%cd%"' in build_bat
+        and 'BUNDLED_SDL2_DLL = PROJECT_ROOT / "SDL2.dll"' in (ROOT / "tools/check_build_environment.py").read_text(encoding="utf-8-sig")
+        and 'os.environ["PYSDL2_DLL_PATH"] = str(PROJECT_ROOT)' in (ROOT / "tools/check_build_environment.py").read_text(encoding="utf-8-sig")
+    )
+    check(sdl_project_path_contract, "PySDL2 build validation uses the project-local SDL2.dll", "builder sets PYSDL2_DLL_PATH to the project root and the checker refuses missing local runtime")
     cache_cleanup_marker = "rem clean stale python bytecode before preflight"
     cache_cleanup_pos = build_bat.find(cache_cleanup_marker)
     preflight_call_pos = build_bat.find("tools\\release_preflight.py")
