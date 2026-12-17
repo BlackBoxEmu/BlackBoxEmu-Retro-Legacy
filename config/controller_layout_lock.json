@@ -1,0 +1,117 @@
+{
+  "lock_id": "BLACKBOXEMU_XBOX_CONTROLLER_LAYOUT_LOCK_V1",
+  "status": "LOCKED_BY_USER",
+  "confirmed_date": "2026-10-12",
+  "source_archive": "BlackBoxEmu_V1.1.3_XBOX_CONTROLLER_LAYOUT_TEST.zip",
+  "change_policy": "Do not change default mappings, physical input translation, stick/d-pad routing, duplicate shoulder/trigger handling, or controller navigation without the user's explicit prior approval.",
+  "profiles": {
+    "genesis": {
+      "player1": {
+        "UP": "DPAD_UP",
+        "DOWN": "DPAD_DOWN",
+        "LEFT": "DPAD_LEFT",
+        "RIGHT": "DPAD_RIGHT",
+        "SELECT": "BACK",
+        "START": "START",
+        "MODE": "BACK",
+        "A": "X",
+        "B": "A",
+        "C": "B",
+        "X": "LB",
+        "Y": "Y",
+        "Z": "RB",
+        "L": "LT",
+        "R": "RT"
+      },
+      "player2": {
+        "UP": "DPAD_UP",
+        "DOWN": "DPAD_DOWN",
+        "LEFT": "DPAD_LEFT",
+        "RIGHT": "DPAD_RIGHT",
+        "SELECT": "BACK",
+        "START": "START",
+        "MODE": "BACK",
+        "A": "X",
+        "B": "A",
+        "C": "B",
+        "X": "LB",
+        "Y": "Y",
+        "Z": "RB",
+        "L": "LT",
+        "R": "RT"
+      }
+    },
+    "nestopia": {
+      "player1": {
+        "UP": "DPAD_UP",
+        "DOWN": "DPAD_DOWN",
+        "LEFT": "DPAD_LEFT",
+        "RIGHT": "DPAD_RIGHT",
+        "SELECT": "BACK",
+        "START": "START",
+        "MODE": "UNUSED",
+        "A": "B",
+        "B": "A",
+        "C": "UNUSED",
+        "X": "X",
+        "Y": "Y",
+        "Z": "UNUSED",
+        "L": "UNUSED",
+        "R": "UNUSED"
+      },
+      "player2": {
+        "UP": "DPAD_UP",
+        "DOWN": "DPAD_DOWN",
+        "LEFT": "DPAD_LEFT",
+        "RIGHT": "DPAD_RIGHT",
+        "SELECT": "BACK",
+        "START": "START",
+        "MODE": "UNUSED",
+        "A": "B",
+        "B": "A",
+        "C": "UNUSED",
+        "X": "X",
+        "Y": "Y",
+        "Z": "UNUSED",
+        "L": "UNUSED",
+        "R": "UNUSED"
+      }
+    },
+    "bsnes": {
+      "player1": {
+        "UP": "DPAD_UP",
+        "DOWN": "DPAD_DOWN",
+        "LEFT": "DPAD_LEFT",
+        "RIGHT": "DPAD_RIGHT",
+        "SELECT": "BACK",
+        "START": "START",
+        "MODE": "UNUSED",
+        "A": "B",
+        "B": "A",
+        "C": "UNUSED",
+        "X": "Y",
+        "Y": "X",
+        "Z": "UNUSED",
+        "L": "LB",
+        "R": "RB"
+      },
+      "player2": {
+        "UP": "DPAD_UP",
+        "DOWN": "DPAD_DOWN",
+        "LEFT": "DPAD_LEFT",
+        "RIGHT": "DPAD_RIGHT",
+        "SELECT": "BACK",
+        "START": "START",
+        "MODE": "UNUSED",
+        "A": "B",
+        "B": "A",
+        "C": "UNUSED",
+        "X": "Y",
+        "Y": "X",
+        "Z": "UNUSED",
+        "L": "LB",
+        "R": "RB"
+      }
+    }
+  }
+}

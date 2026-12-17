@@ -1,0 +1,39 @@
+BLACKBOXEMU V2.0.1 — НАЧАЛО РАБОТЫ (GITHUB SOURCE-ONLY)
+База: BlackBoxEmu_V2.0.1_CORE_REFRESH_READY
+Дата публикации source-only пакета: 18.12.2026 · Windows x64 · ONEFILE
+
+1. Клонируйте репозиторий/распакуйте архив в постоянную папку. Не запускайте проект из ZIP.
+2. Это исходный пакет: нативные DLL/EXE намеренно отсутствуют. Это не готовая сборка.
+3. Полный список runtime-файлов, baseline-версий и точных путей находится в корневом
+   README.md (раздел “Runtime binaries intentionally excluded”) и README_RU.txt.
+4. Upstream-ревизии и лицензии ядер описаны в LICENSES/SOURCE_REVISION_REGISTER_RU.txt;
+   source index baseline — build/release/SOURCE_ACCESS_2026-12-01_RU.txt.
+5. Разместите требуемые runtime-файлы по путям из таблицы README.md. Четыре Libretro DLL
+   должны находиться в cores/. Native Bridge отдельно не скачивается — он собирается из
+   bridge.c сценарием build_blackbox_exe.bat.
+6. Подготовьте Windows 10/11 x64, Python 3.13 x64 (preferred; 3.14 fallback),
+   MinGW-w64 GCC x64 и зависимости из requirements-build.txt. Автоматической установки нет.
+7. До добавления runtime DLL/EXE проверяйте публичную структуру командой
+   verify_source_only.bat (или py -3 tools\source_only_preflight.py).
+8. После размещения всех runtime-файлов запускайте verify_project.bat для полного аудита.
+9. Для обычной сборки EXE и будущего обновления четырёх ядер используйте только
+   build_blackbox_exe.bat. Он пересоберёт bridge, выполнит preflight, обновит SHA-256
+   четырёх ядер и bridge и создаст dist\BlackBoxEmu.exe + SHA-256 sidecar.
+
+ОБНОВЛЕНИЕ ЯДЕР
+---------------
+Замените требуемую DLL в cores/ с сохранением точного имени и архитектуры Windows x64.
+После проверки API/ABI, происхождения и лицензии запустите build_blackbox_exe.bat.
+Хэши четырёх ядер и bridge обновятся автоматически; вручную менять config/core_manifest.json
+или build/release/BINARY_SHA256.txt не нужно. Если новый core не совместим или не проходит
+тесты, сборка должна остановиться — не отключайте соответствующие проверки.
+
+SDL2, UnRAR и 7-Zip Extra не являются заменяемыми core DLL: их версии защищены точными
+size/SHA-256 pins и требуют отдельного обновления inventory, preflight и LICENSES metadata.
+
+ПЕРЕД РАСПРОСТРАНЕНИЕМ
+----------------------
+Сохраняйте LICENSES и notices. SHA-256 фиксирует байты, но не доказывает происхождение
+или reproducible build. После Windows-сборки выполните smoke-test EXE на Windows x64.
+Дата source-only пакета: 18.12.2026. Даты 01.12.2026 в baseline provenance/hash-файлах
+относятся к исторической контрольной точке компонентов и не заменяют дату этой публикации.

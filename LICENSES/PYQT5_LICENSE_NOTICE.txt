@@ -1,0 +1,36 @@
+PYQT5 — LICENSE NOTICE
+======================
+
+Component: PyQt5 Python bindings
+Pinned direct build dependency: PyQt5 5.15.11
+
+PyQt5 is dual licensed by Riverbank Computing under:
+- GNU General Public License v3; or
+- Riverbank Commercial License.
+
+PyQt5 is NOT licensed under the LGPL.
+
+BLACKBOXEMU RELEASE MODEL
+-------------------------
+The BlackBoxEmu original frontend/source in this release is licensed under GPLv3.
+This release does not claim a Riverbank commercial license. The project uses the GPLv3
+licensing path for PyQt5. PyQt5 5.15.11 is released under GPLv3 or Riverbank's commercial
+license; see the official PyPI package metadata.
+
+CORRESPONDING SOURCE — PYQT5 5.15.11
+-----------------------------------
+Official source distribution: PyQt5-5.15.11.tar.gz
+https://pypi.org/project/PyQt5/5.15.11/#files
+SHA-256: fda45743ebb4a27b4b1a51c6d8ef455c4c1b5d610c90d2934c7802b5c1557c52
+
+For a future Windows EXE containing PyQt5, provide this corresponding PyQt5 source
+(or a legally valid written offer/source-access method) along with the required GPLv3
+notices and source for any local modifications. The source-only project archive does not
+redistribute the PyQt5 runtime itself.
+
+The Qt C++ runtime shipped by the PyQt5-Qt5 distribution is a separate component under
+LGPLv3; it is described in QT_LICENSE_NOTICE.txt. Do not apply the PyQt5 GPL notice as the
+license for Qt DLLs, and do not apply the Qt LGPL notice as the license for PyQt5 bindings.
+
+Official package source:
+https://pypi.org/project/PyQt5/5.15.11/

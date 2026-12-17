@@ -1,0 +1,29 @@
+7-ZIP EXTRA 26.06 — SOURCE AVAILABILITY NOTICE
+================================================
+
+BlackBoxEmu bundles the unmodified Windows x64 binaries from the official
+7-Zip Extra 26.06 release: 7za.exe, 7za.dll and 7zxa.dll.
+
+The exact corresponding upstream source package is published as:
+  7z2606-src.7z
+Official release page:
+  https://github.com/ip7z/7zip/releases/tag/26.06
+Official source package SHA-256:
+  e0364d39e8208557d939472c9a12d02ed1c12f45ca402e3b408bcaa63b36dd93
+
+The source package is not embedded in the BlackBoxEmu runtime archive. It can
+be obtained from the official 7-Zip release page above. 7-Zip's upstream
+README also identifies https://www.7-zip.org/ as the source-code location.
+
+License scope stated by upstream License.txt:
+  * 7za.exe: GNU LGPL, plus BSD 3-Clause and BSD 2-Clause code notices.
+  * Other files in 7-Zip Extra: GNU LGPL.
+
+The complete upstream License.txt is preserved verbatim as
+LICENSES/7ZIP_EXTRA_LICENSE.txt. The distribution also includes LGPL-2.1.txt,
+LICENSES/7ZIP_EXTRA_README.txt and LICENSES/7ZIP_EXTRA_HISTORY.txt. This notice
+is a source locator, not a replacement for the upstream license text or the
+corresponding-source availability obligations.
+
+BlackBoxEmu does not modify the bundled 7-Zip binaries. For any redistribution,
+keep this notice, the original license and the related BSD notices together.

@@ -1,0 +1,26 @@
+BLARGG NTSC / snes_ntsc — THIRD-PARTY LICENSE NOTICE
+=====================================================
+
+Attribution recorded by upstream snes_ntsc / Blargg NTSC license materials:
+
+  NTSC FILTER LIBRARY
+  Copyright (C) 2006-2007 Shay Green
+
+The upstream snes_ntsc license notice states that this component is licensed
+under the GNU Lesser General Public License, version 2.1 or (at your option)
+any later version (LGPL-2.1-or-later).
+
+The supplied cores/bsnes_libretro.dll contains the text marker "Blargg NTSC".
+That string is an attribution clue, not proof of the precise source revision,
+linkage mode or exact source files used to produce this particular binary.
+The corresponding source snapshot and build recipe were not present in the
+supplied package, so this notice records the upstream terms without claiming
+independently verified binary-to-source provenance.
+
+Full LGPL version 2.1 text: LICENSES/LGPL-2.1.txt
+
+Upstream references:
+- https://github.com/snes9xgit/snes9x/blob/master/filter/snes_ntsc-license.txt
+- https://github.com/ekeeke/Genesis-Plus-GX/blob/master/LICENSE.txt
+
+This notice supplements, and does not replace, the full LGPL text.

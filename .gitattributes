@@ -1,2 +1,16 @@
-# Auto detect text files and perform LF normalization
 * text=auto
+*.bat text eol=crlf
+*.py text eol=lf
+*.c text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.glsl text eol=lf
+*.frag text eol=lf
+*.png binary
+*.ico binary
+
+# Preserve upstream 7-Zip Extra reference texts byte-for-byte; preflight checks their original SHA-256.
+LICENSES/7ZIP_EXTRA_LICENSE.txt -text
+LICENSES/7ZIP_EXTRA_README.txt -text
+LICENSES/7ZIP_EXTRA_HISTORY.txt -text

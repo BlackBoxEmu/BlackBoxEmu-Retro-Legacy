@@ -1,0 +1,72 @@
+BLACKBOXEMU V2.0 — РЕЕСТР РЕВИЗИЙ СТОРОННИХ ЯДЕР
+Дата сверки: 01.12.2026
+База пакета: BlackBoxEmu_V2.0_RELEASE_2026-12-01_BUILD_FIX2 · FDS input patch · релиз 01.12.2026
+
+Назначение
+----------
+Этот реестр содержит сведения о базовых версиях ядер, встроенных идентификаторах и
+неизменяемых upstream Git commit URL. Он не хранит SHA-256 DLL: текущие хэши всегда
+генерируются автоматически в config/core_manifest.json и build/release/BINARY_SHA256.txt.
+SHA-256 проверяет целостность бинарника, но сам по себе не доказывает его происхождение.
+
+1. Genesis Plus GX — cores/genesis_plus_gx_libretro.dll
+-------------------------------------------------------
+Версия/маркер: v1.7.4 / b7e79b3
+Исходный commit: b7e79b3641eb2e322c5ba29903352e115887e83c
+Источник: https://github.com/ekeeke/Genesis-Plus-GX/tree/b7e79b3641eb2e322c5ba29903352e115887e83c
+Статус: базовый upstream commit закреплён; текущий SHA-256 DLL генерируется автоматически перед сборкой.
+Комплект распространяется бесплатно и некоммерчески, что соответствует основному
+условию Genesis Plus GX; продажа и коммерческое использование запрещены.
+
+2. bsnes — cores/bsnes_libretro.dll
+-----------------------------------
+Встроенная версия: 115.1
+PE timestamp DLL: 2026-10-07 05:30:59 UTC
+Лицензия: GPL-3.0-or-later; дополнительные notices libco/nall/ruby/hiro, SameBoy и
+Blargg NTSC сохранены в отдельных файлах LICENSES/.
+Репозиторий: https://github.com/bsnes-emu/bsnes
+Зафиксированный source anchor: 78474e5d39f58872dc21aca18cf9eb583b147fe7
+Commit: https://github.com/bsnes-emu/bsnes/commit/78474e5d39f58872dc21aca18cf9eb583b147fe7
+Архив исходников commit: https://github.com/bsnes-emu/bsnes/archive/78474e5d39f58872dc21aca18cf9eb583b147fe7.zip
+Статус: версия DLL и дата сборки согласуются с указанным upstream source anchor.
+Git commit ID внутри DLL не найден, поэтому точное соответствие этой DLL этому commit
+НЕ считается доказанным. В документах это отмечено явно; подменять отсутствие ID
+выдуманным подтверждением нельзя.
+
+3. Nestopia — cores/nestopia_libretro.dll
+-----------------------------------------
+Встроенная версия/маркер: 2.0.0 b9fdc9c
+Лицензия: GPL-2.0-or-later (README точного закреплённого commit)
+Дополнительный компонент из README: nes_ntsc — LGPL-2.1-or-later; Copyright (c) 2006-2007 Shay Green; полный текст LGPL-2.1.txt.
+Репозиторий: https://github.com/libretro/nestopia
+Полный commit, соответствующий встроенному префиксу: b9fdc9c4e6d374abacd1a678ae46ec7f963ef59a
+Commit: https://github.com/libretro/nestopia/commit/b9fdc9c4e6d374abacd1a678ae46ec7f963ef59a
+Архив исходников commit: https://github.com/libretro/nestopia/archive/b9fdc9c4e6d374abacd1a678ae46ec7f963ef59a.zip
+Статус базовой DLL: короткий commit-префикс находится в DLL и разрешён в полный неизменяемый commit.
+
+4. mGBA — cores/mgba_libretro.dll
+---------------------------------
+Встроенная версия/маркер: 0.11-212-7a12d6d
+В DLL также присутствует полный commit ID.
+Лицензия: MPL-2.0
+Репозиторий: https://github.com/mgba-emu/mgba
+Полный commit: 7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6
+Commit: https://github.com/mgba-emu/mgba/commit/7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6
+Архив исходников commit: https://github.com/mgba-emu/mgba/archive/7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6.zip
+Статус базовой DLL: она содержит версию и полный 40-символьный commit ID.
+
+Примечание к текущему mGBA baseline
+------------------------------------
+В базовом пакете config/core_manifest.json содержит libretro_info.display_version,
+извлечённый из встроенного version marker. Перед каждой сборкой он обновляется
+автоматически, когда формат marker распознаётся скриптом обновления хэшей.
+
+Доступ к исходным ревизиям
+--------------------------
+Для каждого компонента выше указан immutable commit/archive URL; быстрый индекс ссылок
+находится в build/release/SOURCE_ACCESS_2026-12-01_RU.txt. Текущие SHA-256 DLL
+хранятся только в config/core_manifest.json и build/release/BINARY_SHA256.txt;
+оба файла генерируются перед сборкой. SHA-256 проверяет целостность бинарника,
+но не подменяет исходный код, лицензию или build provenance.
+Для bsnes прямо отмечено, что commit является traceability anchor, а точное source-to-binary
+соответствие не подтверждено. Комплект распространяется бесплатно и некоммерчески.

@@ -1,0 +1,20 @@
+BLACKBOXEMU — COPYRIGHT NOTICE
+==============================
+
+© 2026 XITRbIY
+BlackBoxEmu Retro Legacy
+
+Powered by XITRbIY
+
+The original BlackBoxEmu source materials identified in BLACKBOXEMU_SOURCE_LICENSE.txt are
+licensed under GNU GPLv3. The full text is in LICENSES/GPL-3.0.txt. This notice does not add
+restrictions to rights granted by GPLv3; third-party materials remain under their own licenses.
+
+BlackBoxEmu name, logo and original project artwork are identifying materials associated with
+this project. No rights to Sega or Nintendo trademarks, ROMs, BIOS files, or third-party
+components are claimed by this notice.
+
+Users may modify and redistribute GPL-licensed source in accordance with GPLv3. Please preserve
+the copyright and license notices required by applicable licenses, and do not falsely present an
+altered build as the unmodified official BlackBoxEmu Retro Legacy release or imply endorsement by
+Sega, Nintendo, or another third party.
